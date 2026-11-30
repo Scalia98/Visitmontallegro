@@ -439,6 +439,8 @@
   /* ---------- foto: la foto vera se c'è, altrimenti un fondo con l'icona ---------- */
   function immagine(src, riserva, eager) {
     if (!src) return '';
+    // nell'app installata una foto aggiunta dopo l'ultima versione non è nel telefono: la prende dalla web app
+    if (!riserva && isNative) riserva = fotoDalWeb(src);
     return '<img class="foto" src="' + esc(src) + '"' + (riserva ? ' data-riserva="' + esc(riserva) + '"' : '') +
       ' alt="" ' + (eager ? 'fetchpriority="high"' : 'loading="lazy"') + ' decoding="async">';
   }
@@ -1498,8 +1500,10 @@
   // locandina dell'evento: intera, senza ritagli; un tocco la apre a tutto schermo.
   // Nell'app installata le immagini aggiunte dopo l'ultima versione non sono nel telefono: si prendono dalla web app.
   function fotoDalWeb(src) {
-    return src && !/^https?:\/\//.test(src) && CFG.WEB_URL ? CFG.WEB_URL.replace(/#.*$/, '').replace(/[^/]*$/, '') + src.replace(/^\.?\//, '') : '';
+    return src && !/^[a-z][a-z0-9+.-]*:/i.test(src) && CFG.WEB_URL ? CFG.WEB_URL.replace(/#.*$/, '').replace(/[^/]*$/, '') + src.replace(/^\.?\//, '') : '';
   }
+  // pagine della web app (informativa): nell'app installata vanno aperte dal sito, non dai file interni
+  function linkWeb(src) { return (isNative && fotoDalWeb(src)) || src; }
   function locandinaHtml(e) {
     if (!e.locandina) return '';
     return '<figure class="locandina"><button type="button" data-azione="apri-locandina" data-id="' + esc(e.id) + '" aria-label="' + esc(t('locandina') + ': ' + tx(e.titolo)) + '">' +
@@ -1542,7 +1546,11 @@
       if (conta) conta.textContent = (Math.round(pista.scrollLeft / Math.max(1, pista.clientWidth)) + 1) + ' / ' + n;
     }, { passive: true });
     box.querySelectorAll('img').forEach(function (im) {
-      im.addEventListener('error', function () { im.parentNode.classList.add('rotta'); });
+      im.addEventListener('error', function () {
+        var web = isNative ? fotoDalWeb(im.getAttribute('src')) : '';
+        if (web && im.src !== web) { im.src = web; return; }
+        im.parentNode.classList.add('rotta');
+      });
     });
     var chiudi = box.querySelector('.visore-chiudi');
     try { chiudi.focus({ preventScroll: true }); } catch (e) { /* niente */ }
@@ -1736,7 +1744,7 @@
       (installabile() ? '<button type="button" class="voce voce-link" data-azione="installa">' + ic('home') + '<span class="voce-nome">' + t('installaTitolo') + '</span>' + ic('chevron', false, 'freccia') + '</button>' : '') +
       (store_ ? '<button type="button" class="voce voce-link" data-azione="condividi-app">' + ic('share') + '<span class="voce-nome">' + t('condividiApp') + '</span>' + ic('chevron', false, 'freccia') + '</button>' : '') +
       '<div class="voce"><div class="voce-azioni">' + esterno(CFG.PORTALE || 'https://visitmontallegrobovomarina.it', ic('globe') + t('portale'), 'pillola') +
-      '<a class="pillola" href="' + esc(CFG.PRIVACY || 'privacy.html') + '" target="_blank" rel="noopener">' + ic('info') + t('privacy') + '</a></div></div>' +
+      '<a class="pillola" href="' + esc(linkWeb(CFG.PRIVACY || 'privacy.html')) + '" target="_blank" rel="noopener">' + ic('info') + t('privacy') + '</a></div></div>' +
       '</div></section>' +
       '<section class="gruppo"><h2>' + t('crediti') + '</h2><ul class="crediti-elenco">' + (DATA.crediti || []).map(function (c) {
         return '<li>' + (c.link ? esterno(c.link, esc(c[lang] || c.it)) : esc(c[lang] || c.it)) + '</li>';
@@ -2134,6 +2142,29 @@
     else if (parti[0]) h = parti[0];
     if (location.hash !== '#' + h) location.hash = h;
   }
+  // iOS 26 (Safari e app installata): dopo che si chiude la tastiera, e a volte scorrendo, il telefono resta convinto
+  // che lo schermo sia più basso (visualViewport.height < window.innerHeight) e la barra in basso finisce a metà pagina.
+  // Finché dura, spostiamo giù la barra (e mappa, avvisi e visore) di quanto manca.
+  function avviaCorrezioneBarra() {
+    var vv = window.visualViewport;
+    if (!vv || !isApple) return;
+    var inAttesa = false;
+    function correggi() {
+      inAttesa = false;
+      var a = document.activeElement;
+      var scrive = a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable);
+      var d = Math.round(window.innerHeight - vv.height);
+      if (scrive || Math.abs(vv.scale - 1) > 0.01 || d < 2 || d > window.innerHeight * 0.6) d = 0;
+      document.documentElement.style.setProperty('--sposta-barra', d + 'px');
+    }
+    function chiedi() { if (!inAttesa) { inAttesa = true; requestAnimationFrame(correggi); } }
+    vv.addEventListener('resize', chiedi);
+    vv.addEventListener('scroll', chiedi);
+    window.addEventListener('scroll', chiedi, { passive: true });
+    window.addEventListener('resize', chiedi);
+    document.addEventListener('focusout', function () { setTimeout(chiedi, 350); });
+    chiedi();
+  }
   function avviaNativo() {
     if (!isNative) return;
     try { P.App.addListener('appUrlOpen', function (e) { vaiDaUrl(e && e.url); }); } catch (e) { /* niente */ }
@@ -2157,6 +2188,7 @@
     pila = [location.hash];
     hashCorrente = location.hash;
     disegna(false);
+    avviaCorrezioneBarra();
     avviaNativo();
     avviaNotifiche();
     controllaPromemoria();

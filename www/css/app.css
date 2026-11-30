@@ -457,7 +457,7 @@ img { display: block; }
 
 /* ---------- mappa ---------- */
 body.su-mappa { padding-bottom: 0; overflow: hidden; }
-.mappa-pagina { position: fixed; left: 0; right: 0; top: 0; bottom: calc(var(--tabbar) + var(--sab)); }
+.mappa-pagina { position: fixed; left: 0; right: 0; top: 0; bottom: calc(var(--tabbar) + var(--sab) - var(--sposta-barra, 0px)); }
 #mappa { position: absolute; inset: 0; background: #DDE8EC; }
 .mappa-filtri { position: absolute; top: calc(var(--sat) + 10px); left: 0; right: 0; z-index: 500; }
 .mappa-filtri .filtro { box-shadow: 0 2px 8px rgba(16, 36, 52, .15); border-color: transparent; }
@@ -490,7 +490,7 @@ body.su-mappa { padding-bottom: 0; overflow: hidden; }
 
 /* ---------- barra delle schede ---------- */
 .tabbar {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000;
+  position: fixed; left: 0; right: 0; bottom: calc(0px - var(--sposta-barra, 0px)); z-index: 1000;
   display: grid; grid-template-columns: repeat(5, 1fr);
   padding: 0 max(6px, calc((100vw - 600px) / 2)) var(--sab);
   background: rgba(255, 255, 255, .94);
@@ -503,7 +503,7 @@ body.su-mappa { padding-bottom: 0; overflow: hidden; }
 .tab[aria-current="page"]::before { content: ""; position: absolute; top: 0; left: 32%; right: 32%; height: 3px; border-radius: 0 0 3px 3px; background: var(--mare); }
 
 #toast {
-  position: fixed; left: 50%; bottom: calc(var(--tabbar) + var(--sab) + 14px); z-index: 2000;
+  position: fixed; left: 50%; bottom: calc(var(--tabbar) + var(--sab) + 14px - var(--sposta-barra, 0px)); z-index: 2000;
   transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
   background: rgba(19, 35, 46, .94); color: #fff; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 999px;
   transition: opacity .2s, transform .2s; max-width: calc(100% - 32px); text-align: center;
@@ -609,7 +609,7 @@ body.su-mappa { padding-bottom: 0; overflow: hidden; }
 .miniatura img { width: 100%; height: 100%; object-fit: cover; }
 .miniatura:active { opacity: .85; }
 html.bloccato, html.bloccato body { overflow: hidden; }
-.visore { position: fixed; inset: 0; z-index: 2000; background: #050608; color: #fff; display: grid; animation: entra-visore .18s ease-out; }
+.visore { position: fixed; inset: 0; bottom: calc(0px - var(--sposta-barra, 0px)); z-index: 2000; background: #050608; color: #fff; display: grid; animation: entra-visore .18s ease-out; }
 @keyframes entra-visore { from { opacity: 0; } to { opacity: 1; } }
 .visore-pista { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior: contain; scrollbar-width: none; }
 .visore-pista::-webkit-scrollbar { display: none; }
