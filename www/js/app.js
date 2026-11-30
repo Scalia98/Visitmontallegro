@@ -360,10 +360,23 @@
       var salvati = store.get('dati', null);
       if (valido(salvati) && (!dati || confrontaVersioni(salvati.versione, dati.versione) > 0)) dati = salvati;
       if (!CFG.DATA_URL) return dati;
-      return fetchJSON(CFG.DATA_URL, 6000).then(function (remoti) {
-        if (valido(remoti) && (!dati || confrontaVersioni(remoti.versione, dati.versione) >= 0)) { store.set('dati', remoti); return remoti; }
-        return dati;
-      }).catch(function () { return dati; });
+      // Con poco campo (spiaggia, riserva) l'app non resta ferma sul logo: se la copia online tarda parte
+      // con quella che ha già (dopo 2,5 secondi; 6 nell'app installata se ha solo quella uscita con lo store).
+      // La copia online intanto si scarica fino in fondo, resta salvata e vale dalla pagina successiva.
+      var inAttesa = true;
+      var remoti = fetchJSON(CFG.DATA_URL, 30000).then(function (r) {
+        if (!valido(r) || (dati && confrontaVersioni(r.versione, dati.versione) < 0)) return null;
+        store.set('dati', r);
+        if (!inAttesa && DATA && confrontaVersioni(r.versione, DATA.versione) > 0) {
+          mappaFoto.then(function (m) { DATA = usaFotoLocali(r, m); });
+        }
+        return r;
+      }).catch(function () { return null; });
+      if (!dati) return remoti;
+      return Promise.race([
+        remoti.then(function (r) { return r || dati; }),
+        new Promise(function (ok) { setTimeout(ok, isNative && dati === bundle ? 6000 : 2500); }).then(function () { inAttesa = false; return dati; })
+      ]);
     }).then(function (d) { return mappaFoto.then(function (m) { return usaFotoLocali(d, m); }); });
   }
   // Una notifica può aprire un evento (o un luogo) appena aggiunto mentre il telefono ha ancora i contenuti
