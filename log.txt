@@ -1,0 +1,7 @@
+2026-11-30 12:28:06.670 Df App[4543:4be8] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2026-11-30 12:28:06.844 Df App[4543:4bb2] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2026-11-30 12:28:08.505 Df App[4543:4bb2] [com.apple.BoardServices:XPCErrors] [C:3] Alloc com.apple.inputservice.input-ui-host
+2026-11-30 12:28:10.159 Df App[4543:4be6] [com.apple.xpc:connection] [0x104d04400] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+2026-11-30 12:28:11.411 Df App[4543:4be6] [com.apple.AppSSO:SOClient] configurationWithCompletion: success = YES, error = (null)
+2026-11-30 12:28:11.715 E  App[4543:4bb2] [com.apple.WebKit:ResourceLoadStatistics] Failed to request known fingerprinting scripts from WebPrivacy: Error Domain=WebPrivacyErrorDomain Code=1001 "List data not found" UserInfo={NSLocalizedDescription=List data not found}
+2026-11-30 12:28:17.271 E  App[4543:4bf1] [com.apple.TextInputUI:CandidateGeneration] Attempted to update accumulator from source type: 0, after completion has already been called for token:[B61B8CE1]. This is an error and will be ignored.
