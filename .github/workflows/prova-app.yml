@@ -44,6 +44,16 @@ jobs:
           sudo xcode-select -s "$XC"
           xcodebuild -version
       - run: npm ci || npm install
+      - name: Giro automatico delle pagine (solo per questa prova, non nel progetto)
+        run: |
+          cat > www/js/giro-prova.js <<'JS'
+          (function () {
+            var pagine = ['mappa', 'evento-spettacolo-natale-2026', 'torre-salsa', 'info'], i = 0;
+            setTimeout(function vai() { if (i < pagine.length) { location.hash = pagine[i++]; setTimeout(vai, 15000); } }, 15000);
+          })();
+          JS
+          sed -i '' 's#<script src="js/app.js"></script>#<script src="js/app.js"></script><script src="js/giro-prova.js"></script>#' www/index.html
+          grep -c giro-prova www/index.html
       - run: npx cap sync ios
       - name: Compila per il simulatore
         run: |
@@ -65,12 +75,14 @@ jobs:
           xcrun simctl install "$UDID" "$APP"
           mkdir -p schermate
           xcrun simctl launch "$UDID" it.visitmontallegrobovomarina.infoapp
-          sleep 15
+          sleep 12
           xcrun simctl io "$UDID" screenshot schermate/1-home.png
-          for p in mappa evento/spettacolo-natale-2026 torre-salsa info; do
-            xcrun simctl openurl "$UDID" "visitmontallegro://$p"
-            sleep 12
-            xcrun simctl io "$UDID" screenshot "schermate/$(echo "$p" | tr '/' '-').png"
+          sleep 13
+          n=2
+          for p in mappa evento torre-salsa info; do
+            xcrun simctl io "$UDID" screenshot "schermate/$n-$p.png"
+            n=$((n + 1))
+            sleep 15
           done
           xcrun simctl spawn "$UDID" log show --last 3m --style compact --predicate 'process == "App"' 2>/dev/null | grep -iE "error|exception|⚡️" | tail -40 > schermate/log.txt || true
       - uses: actions/upload-artifact@v4
