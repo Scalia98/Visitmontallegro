@@ -1,0 +1,89 @@
+# Prova delle app native senza account Apple o Google.
+# Android: compila l'APK di prova (artefatto «app-android-prova», si installa su un telefono Android).
+# iPhone: compila per il simulatore, apre l'app e fa alcune schermate (artefatto e ramo «prova-app»).
+# Si avvia a mano: GitHub → Actions → «Prova app native» → Run workflow.
+name: Prova app native
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci || npm install
+      - run: npx cap sync android
+      - name: Compila l'APK di prova
+        run: cd android && ./gradlew assembleDebug --no-daemon --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-android-prova
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14
+
+  iphone:
+    runs-on: macos-15
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Xcode più recente
+        run: |
+          XC=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1)
+          sudo xcode-select -s "$XC"
+          xcodebuild -version
+      - run: npm ci || npm install
+      - run: npx cap sync ios
+      - name: Compila per il simulatore
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build \
+            | grep -E "error:|warning: .*deprecated|BUILD" | tail -40
+      - name: Apre l'app nel simulatore e fa le schermate
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          d = json.load(sys.stdin)['devices']
+          ok = [x for k, v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone') and 'Pro' in x['name']]
+          ok = ok or [x for k, v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')]
+          print(ok[-1]['udid'])")
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          APP=$(find build/Build/Products/Debug-iphonesimulator -maxdepth 1 -name '*.app' | head -1)
+          xcrun simctl install "$UDID" "$APP"
+          mkdir -p schermate
+          xcrun simctl launch "$UDID" it.visitmontallegrobovomarina.infoapp
+          sleep 15
+          xcrun simctl io "$UDID" screenshot schermate/1-home.png
+          for p in mappa evento/spettacolo-natale-2026 torre-salsa info; do
+            xcrun simctl openurl "$UDID" "visitmontallegro://$p"
+            sleep 12
+            xcrun simctl io "$UDID" screenshot "schermate/$(echo "$p" | tr '/' '-').png"
+          done
+          xcrun simctl spawn "$UDID" log show --last 3m --style compact --predicate 'process == "App"' 2>/dev/null | grep -iE "error|exception|⚡️" | tail -40 > schermate/log.txt || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-iphone-prova
+          path: schermate/
+          retention-days: 14
+      - name: Schermate nel ramo prova-app
+        run: |
+          cd schermate
+          git init -q -b prova-app
+          git config user.name "github-actions[bot]"
+          git config user.email "41898733+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Prova app iPhone (da ${GITHUB_SHA::7})"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" prova-app
