@@ -9,7 +9,7 @@ window.MONTALLEGRO_CONFIG = {
   DATA_URL: 'https://raw.githubusercontent.com/Scalia98/Visitmontallegro/main/www/data/contenuti.json',
 
   // Chiave gratuita CARTO per lo sfondo della mappa (https://carto.com/basemaps/apikey, uso non commerciale).
-  // Vuota = sfondo OpenStreetMap standard, va bene per i test.
+  // Vuota = sfondo OpenStreetMap standard: funziona anche nelle app installate e basta per un'app locale.
   CARTO_KEY: '',
 
   // Link mostrati nell'app
