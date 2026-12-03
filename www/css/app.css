@@ -816,3 +816,19 @@ a.nota-programma:active { filter: brightness(1.1); }
 .locandina img { display: block; width: 100%; height: auto; }
 .locandina figcaption { margin-top: 8px; text-align: center; font-size: 13px; color: #5B6B76; }
 .locandina:has(.senza-foto) { display: none; }
+
+/* ---------- notizie dal portale ---------- */
+.card-notizia h3, .riga-notizia h3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.card-grande.card-notizia p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.nota-lingua { font-size: 13.5px; color: var(--muto); font-style: italic; }
+.testo-notizia h2, .testo-notizia h3, .testo-notizia h4 { font-size: 19px; line-height: 1.25; font-weight: 800; letter-spacing: -.01em; color: var(--blu); margin-top: 6px; }
+.testo-notizia h3, .testo-notizia h4 { font-size: 17px; }
+.testo-notizia ul, .testo-notizia ol { display: grid; gap: 6px; margin: 0; padding-left: 22px; }
+.testo-notizia li::marker { color: var(--blu); }
+.testo-notizia a { color: var(--blu); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.testo-notizia blockquote { margin: 0; padding: 14px 16px; border-left: 4px solid var(--ambra); background: var(--carta); border-radius: 0 14px 14px 0; box-shadow: var(--ombra); display: grid; gap: 8px; }
+.testo-notizia blockquote p:first-child { font-family: var(--display); font-size: 18px; line-height: 1.45; color: var(--blu); }
+.testo-notizia img { width: 100%; height: auto; border-radius: 14px; display: block; }
+.testo-notizia figure { margin: 0; display: grid; gap: 6px; }
+.testo-notizia figcaption { font-size: 13px; color: var(--muto); }
+.testo-notizia .bottone-notizia { display: inline-flex; align-items: center; justify-content: center; margin: 4px 8px 4px 0; padding: 12px 18px; border-radius: 12px; background: var(--blu); color: #fff; text-decoration: none; font-weight: 700; line-height: 1.3; }

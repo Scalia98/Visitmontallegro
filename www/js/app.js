@@ -59,6 +59,7 @@
       preferiti: "I tuoi preferiti", preferitiIntro: "I luoghi che hai salvato con il cuore.", nessunPreferito: "Tocca il cuore su un luogo per ritrovarlo qui.",
       eventiTitolo: "Eventi", eventiIntro: "Cosa succede a Montallegro.", inProgramma: "In programma", ogniAnno: "Ogni anno a Montallegro",
       nessunEvento: "Nessun evento in programma per ora.", dateDaDefinire: "date in arrivo", organizza: "Organizza",
+      notizie: "Notizie", notizieTitolo: "Notizie", notizieIntro: "Le ultime dal portale Visit Montallegro Bovo Marina: eventi, comunità, territorio.", tutte: "Tutte", tutteNotizie: "Tutte le notizie", dalPortale: "Notizie dal portale", leggiSulPortale: "Leggi sul portale", nessunaNotizia: "Le notizie arrivano appena c'è connessione.",
       infoTitolo: "Info utili", infoIntro: "Emergenze, contatti, trasporti e servizi.", emergenze: "Emergenze",
       lingua: "Lingua", app: "L'app", privacy: "Privacy", versione: "Versione", crediti: "Crediti foto e dati",
       progetto: "Visit Montallegro Bovo Marina è un progetto del Comune di Montallegro e della Pro Loco Montallegro APS.", realizzataDa: "App realizzata da",
@@ -143,6 +144,7 @@
       preferiti: "Your favourites", preferitiIntro: "The places you saved with the heart.", nessunPreferito: "Tap the heart on a place to find it here.",
       eventiTitolo: "Events", eventiIntro: "What's on in Montallegro.", inProgramma: "Coming up", ogniAnno: "Every year in Montallegro",
       nessunEvento: "No events scheduled right now.", dateDaDefinire: "dates coming soon", organizza: "Organised by",
+      notizie: "News", notizieTitolo: "News", notizieIntro: "The latest from the Visit Montallegro Bovo Marina website: events, community, the area.", tutte: "All", tutteNotizie: "All news", dalPortale: "News from the website", leggiSulPortale: "Read on the website", nessunaNotizia: "News will appear as soon as you're online.", soloInItaliano: "This article is in Italian.",
       infoTitolo: "Useful info", infoIntro: "Emergencies, contacts, transport and services.", emergenze: "Emergencies",
       lingua: "Language", app: "The app", privacy: "Privacy", versione: "Version", crediti: "Photo & data credits",
       progetto: "Visit Montallegro Bovo Marina is a project by the Municipality of Montallegro and Pro Loco Montallegro APS.", realizzataDa: "App made by",
@@ -406,6 +408,113 @@
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     });
+  }
+
+  /* ---------- notizie dal portale (articoli di WordPress) ---------- */
+  // Quello che si pubblica sul portale come articolo compare da solo nell'app, senza toccare contenuti.json.
+  // L'elenco resta salvato nel telefono, così le notizie si leggono anche senza rete.
+  var NOTIZIE = store.get('notizie', null);
+  var notizieExtra = {};      // articoli aperti da un link ma non tra gli ultimi
+  var notizieCercate = {};
+  var notizieInCorso = null;
+  var CAMPI_NOTIZIE = 'id,date,link,title,excerpt,content,categories,yoast_head_json.og_image,_links.wp:featuredmedia,_embedded';
+  function baseNotizie() { return String(CFG.NOTIZIE_URL || '').replace(/[?#].*$/, '').replace(/\/+$/, ''); }
+  function notizieAttive() { return !!(baseNotizie() && window.DOMParser); }
+  function documentoHtml(html) { return new DOMParser().parseFromString('<div>' + String(html || '') + '</div>', 'text/html'); }
+  function testoDaHtml(html) { return (documentoHtml(html).body.textContent || '').replace(/\s+/g, ' ').trim(); }
+  // dal testo di WordPress tiene solo titoli, paragrafi, elenchi, citazioni, link e immagini: niente script, stili o moduli
+  var TAG_TENUTI = { P: 1, BR: 1, STRONG: 1, B: 1, EM: 1, I: 1, U: 1, A: 1, UL: 1, OL: 1, LI: 1, H2: 1, H3: 1, H4: 1, BLOCKQUOTE: 1, FIGURE: 1, FIGCAPTION: 1, IMG: 1 };
+  var TAG_TOLTI = { SCRIPT: 1, STYLE: 1, IFRAME: 1, NOSCRIPT: 1, OBJECT: 1, EMBED: 1, FORM: 1, INPUT: 1, BUTTON: 1, SELECT: 1, TEXTAREA: 1, SVG: 1, VIDEO: 1, AUDIO: 1, CANVAS: 1, TEMPLATE: 1, LINK: 1, META: 1, TITLE: 1 };
+  function pulisciHtml(html) {
+    function nodo(n) {
+      if (n.nodeType === 3) return esc(n.nodeValue);
+      if (n.nodeType !== 1) return '';
+      var tag = n.tagName.toUpperCase();
+      if (TAG_TOLTI[tag]) return '';
+      var dentro = Array.prototype.map.call(n.childNodes, nodo).join('');
+      if (tag === 'H1') tag = 'H2';
+      if (tag === 'H5' || tag === 'H6') tag = 'H4';
+      if (!TAG_TENUTI[tag]) return dentro;
+      if (tag === 'BR') return '<br>';
+      if (tag === 'IMG') {
+        var src = n.getAttribute('src') || '';
+        return /^https:\/\//i.test(src) ? '<img src="' + esc(src) + '" alt="' + esc(n.getAttribute('alt') || '') + '" loading="lazy" decoding="async">' : '';
+      }
+      if (tag === 'A') {
+        var href = (n.getAttribute('href') || '').trim();
+        if (!/^(https?:|mailto:|tel:)/i.test(href)) return dentro;
+        // i link con lo sfondo o il bordo (es. «Scarica il modulo») sul portale sono bottoni: lo restano anche qui
+        var bottone = /background|border/i.test(n.getAttribute('style') || '');
+        return '<a href="' + esc(href) + '" target="_blank" rel="noopener"' + (bottone ? ' class="bottone-notizia"' : '') + '>' + dentro + '</a>';
+      }
+      if (tag === 'P' && !dentro.replace(/<br>|&nbsp;|\s/g, '')) return '';
+      var nome = tag.toLowerCase();
+      return '<' + nome + '>' + dentro + '</' + nome + '>';
+    }
+    var radice = documentoHtml(html).body.firstChild;
+    return radice ? Array.prototype.map.call(radice.childNodes, nodo).join('') : '';
+  }
+  function fotoNotizia(p) {
+    var m = p._embedded && p._embedded['wp:featuredmedia'] && p._embedded['wp:featuredmedia'][0];
+    var s = m && m.media_details && m.media_details.sizes;
+    var u = (s && ((s.medium_large && s.medium_large.source_url) || (s.large && s.large.source_url))) || (m && m.source_url) || '';
+    var og = p.yoast_head_json && p.yoast_head_json.og_image;
+    if (!u && og && og[0]) u = og[0].url || '';
+    return /^https:\/\//i.test(u) ? u : '';
+  }
+  function normalizzaNotizia(p, nomiCategorie) {
+    var nomi = nomiCategorie || {};
+    return {
+      id: String(p.id || ''),
+      data: String(p.date || '').slice(0, 10),
+      link: /^https:\/\//i.test(p.link || '') ? p.link : '',
+      titolo: testoDaHtml(p.title && p.title.rendered),
+      breve: testoDaHtml(p.excerpt && p.excerpt.rendered).replace(/\s*\[(…|\.\.\.)\]\s*$/, '…'),
+      html: pulisciHtml(p.content && p.content.rendered),
+      foto: fotoNotizia(p),
+      cat: (p.categories || []).map(function (c) { return nomi[c]; }).filter(function (x) { return x && !/^(senza categoria|uncategorized)$/i.test(x); })[0] || ''
+    };
+  }
+  function ultimeNotizie() { return (NOTIZIE && NOTIZIE.voci) || []; }
+  function notizia(id) { return ultimeNotizie().filter(function (n) { return n.id === id; })[0] || notizieExtra[id]; }
+  // scarica gli ultimi articoli se la copia salvata ha più di maxEta millisecondi (di base 30 minuti)
+  var ultimoTentativoNotizie = 0;
+  function caricaNotizie(maxEta) {
+    if (!notizieAttive()) return Promise.resolve(NOTIZIE);
+    var eta = NOTIZIE && NOTIZIE.ora ? Date.now() - NOTIZIE.ora : Infinity;
+    if (eta < (maxEta == null ? 30 * 60000 : maxEta)) return Promise.resolve(NOTIZIE);
+    if (notizieInCorso) return notizieInCorso;
+    // senza rete non riprova a ogni pagina: al massimo una volta ogni 2 minuti
+    if (Date.now() - ultimoTentativoNotizie < 2 * 60000) return Promise.resolve(NOTIZIE);
+    ultimoTentativoNotizie = Date.now();
+    var base = baseNotizie();
+    var url = base + '?per_page=10&_embed=wp:featuredmedia&_fields=' + CAMPI_NOTIZIE +
+      (CFG.NOTIZIE_CATEGORIE ? '&categories=' + encodeURIComponent(CFG.NOTIZIE_CATEGORIE) : '');
+    var categorie = fetchJSON(base.replace(/\/posts$/, '/categories') + '?per_page=100&_fields=id,name', 8000).catch(function () { return null; });
+    notizieInCorso = Promise.all([fetchJSON(url, 15000), categorie]).then(function (r) {
+      var nomi = (NOTIZIE && NOTIZIE.categorie) || {};
+      if (Array.isArray(r[1])) { nomi = {}; r[1].forEach(function (c) { nomi[c.id] = testoDaHtml(c.name); }); }
+      var voci = (Array.isArray(r[0]) ? r[0] : []).map(function (p) { return normalizzaNotizia(p, nomi); })
+        .filter(function (n) { return n.id && n.titolo; });
+      var prima = JSON.stringify(ultimeNotizie());
+      NOTIZIE = { ora: Date.now(), voci: voci, categorie: nomi };
+      store.set('notizie', NOTIZIE);
+      if (JSON.stringify(voci) !== prima && rotta && ['home', 'eventi', 'notizie'].indexOf(rotta.vista) >= 0) ridisegna();
+      return NOTIZIE;
+    }).catch(function () { return NOTIZIE; }).then(function (n) { notizieInCorso = null; return n; });
+    return notizieInCorso;
+  }
+  // un articolo aperto da un link o da una notifica che non è tra gli ultimi: lo scarica una volta
+  function cercaNotizia(id) {
+    if (!notizieAttive() || !/^\d+$/.test(id) || notizieCercate[id]) return false;
+    notizieCercate[id] = true;
+    fetchJSON(baseNotizie() + '/' + id + '?_embed=wp:featuredmedia&_fields=' + CAMPI_NOTIZIE, 12000).then(function (p) {
+      var n = normalizzaNotizia(p, NOTIZIE && NOTIZIE.categorie);
+      if (n.id && n.titolo) notizieExtra[n.id] = n;
+    }).catch(function () { /* resta «Pagina non trovata» */ }).then(function () {
+      if (location.hash === '#notizia-' + id) ridisegna();
+    });
+    return true;
   }
 
   function scheda(id) { return DATA.schede.filter(function (p) { return p.id === id; })[0]; }
@@ -876,6 +985,24 @@
       (tx(e.breve) ? '<span class="breve-evidenza">' + esc(tx(e.breve)) + '</span>' : '') +
       '<span class="luogo-evidenza">' + ic('pin') + esc(tx(e.luogo)) + '</span></span></a>';
   }
+  /* ---------- notizie: card in home, righe in Eventi, card grandi nella pagina Notizie ---------- */
+  function fintaNotizia(n) { return { id: 'notizia-' + n.id, foto: n.foto, categorie: ['cultura'] }; }
+  function dataBreve(s) { if (!s) return ''; var a = partiData(s); return a.g + ' ' + MESI[lang][a.m] + ' ' + a.a; }
+  function etichettaNotizia(n) { return [n.cat, dataBreve(n.data)].filter(Boolean).join(' · '); }
+  function cardNotizia(n) {
+    return '<a class="card card-notizia" href="#notizia-' + esc(n.id) + '">' + copertina(fintaNotizia(n), 'card-foto') +
+      '<div class="card-testo"><span class="etichetta" style="--c:var(--blu)">' + esc(etichettaNotizia(n)) + '</span><h3>' + esc(n.titolo) + '</h3></div></a>';
+  }
+  function rigaNotizia(n) {
+    return '<a class="riga riga-notizia" href="#notizia-' + esc(n.id) + '">' + copertina(fintaNotizia(n), 'riga-foto') +
+      '<div class="riga-testo"><span class="etichetta" style="--c:var(--blu)">' + esc(etichettaNotizia(n)) + '</span><h3>' + esc(n.titolo) + '</h3></div>' +
+      ic('chevron', false, 'freccia') + '</a>';
+  }
+  function cardGrandeNotizia(n) {
+    return '<a class="card-grande card-notizia" href="#notizia-' + esc(n.id) + '">' + copertina(fintaNotizia(n), 'card-grande-foto') +
+      '<div class="card-grande-testo"><span class="etichetta" style="--c:var(--blu)">' + esc(etichettaNotizia(n)) + '</span><h3>' + esc(n.titolo) + '</h3>' +
+      (n.breve ? '<p>' + esc(n.breve) + '</p>' : '') + '</div></a>';
+  }
   /* ---------- itinerari: "tipo" decide filtro, etichetta e segnaposto della foto ---------- */
   var CAT_TIPO = { piedi: 'natura', bici: 'esperienze', cavallo: 'esperienze', mare: 'spiagge', natura: 'natura', cultura: 'cultura', sapori: 'sapori' };
   function tipoItinerario(it) { var tipi = t('tipiItinerario') || {}; return it.tipo && tipi[it.tipo] ? tipi[it.tipo] : ''; }
@@ -1221,6 +1348,8 @@
       '<div class="binario">' + evidenza.map(cardOrizzontale).join('') + '</div></section>' +
       '<section class="blocco">' + titoloSezione(t('prossimiEventi'), '#eventi', t('tutti')) +
       '<div class="elenco">' + (ev.length ? ev.map(rigaEvento).join('') : '<p class="vuoto">' + t('nessunEvento') + '</p>') + '</div></section>' +
+      (ultimeNotizie().length ? '<section class="blocco">' + titoloSezione(t('notizie'), '#notizie', t('tutte')) +
+        '<div class="binario">' + ultimeNotizie().slice(0, 5).map(cardNotizia).join('') + '</div></section>' : '') +
       '<section class="blocco">' + titoloSezione(t('itinerari'), '#itinerari') +
       '<div class="binario">' + DATA.itinerari.map(cardItinerario).join('') + '</div></section>' +
       '<section class="blocco">' + titoloSezione(t('proLoco')) + riquadriProLoco() + '</section>' +
@@ -1627,7 +1756,33 @@
       (DATA.ricorrenze || []).map(function (e) {
         return '<div class="ricorrenza"><span class="quando">' + ic('calendar') + esc(tx(e.quando)) + '</span><h3>' + esc(tx(e.titolo)) + '</h3><p>' + esc(tx(e.testo)) + '</p></div>';
       }).join('') + '</div></section>' +
+      (ultimeNotizie().length ? '<section class="blocco">' + titoloSezione(t('dalPortale'), '#notizie', t('tutte')) +
+        '<div class="elenco">' + ultimeNotizie().slice(0, 3).map(rigaNotizia).join('') + '</div></section>' : '') +
       '<p class="altro">' + esterno('https://www.visitmontallegrobovomarina.it/news-e-eventi/', ic('globe') + esc(t('notiziePortale')), 'pillola') + '</p></div>';
+  };
+
+  VISTE.notizie = function () {
+    var v = ultimeNotizie();
+    return '<div class="pagina sotto">' + barra(t('notizieTitolo')) + testaPagina(t('notizieTitolo'), t('notizieIntro')) +
+      (v.length ? '<div class="elenco grande">' + v.map(cardGrandeNotizia).join('') + '</div>' : '<p class="vuoto">' + esc(t('nessunaNotizia')) + '</p>') +
+      '<p class="altro">' + esterno('https://www.visitmontallegrobovomarina.it/news-e-eventi/', ic('globe') + esc(t('notiziePortale')), 'pillola') + '</p></div>';
+  };
+
+  VISTE.notizia = function (r) {
+    var n = notizia(r.id);
+    if (!n) return cercaNotizia(r.id) ? VISTE.attesa() : VISTE.nontrovato();
+    var az = [];
+    if (n.link) az.push(azione(n.link, 'globe', t('leggiSulPortale'), { esterno: true }));
+    az.push(azione('', 'share', t('condividi'), { data: 'data-azione="condividi-notizia" data-id="' + esc(n.id) + '"' }));
+    return '<article class="dettaglio dettaglio-notizia" style="--c:var(--blu)">' +
+      '<div class="dettaglio-testa">' + copertina(fintaNotizia(n), 'dettaglio-foto', false, true) +
+      '<button type="button" class="tasto-tondo indietro" data-azione="indietro" aria-label="' + t('indietro') + '">' + ic('back') + '</button></div>' +
+      '<div class="dettaglio-corpo"><div class="titoli"><span class="etichetta">' + esc(n.cat || t('notizie')) + '</span><h1>' + esc(n.titolo) + '</h1></div>' +
+      (n.data ? '<div class="fatti">' + fatto('calendar', esc(giornoLungo(n.data, true))) + '</div>' : '') +
+      (lang === 'en' ? '<p class="nota-lingua">' + esc(t('soloInItaliano')) + '</p>' : '') +
+      '<div class="testo testo-notizia">' + (n.html || '<p>' + esc(n.breve) + '</p>') + '</div>' +
+      '<div class="azioni">' + az.join('') + '</div>' +
+      '</div></article>';
   };
 
   VISTE.evento = function (r) {
@@ -2007,6 +2162,8 @@
     if (h === 'mappa' || h === 'eventi' || h === 'info' || h === 'preferiti') {
       return { tab: { mappa: 'mappa', eventi: 'eventi', info: 'info', preferiti: 'info' }[h], vista: h };
     }
+    if (h === 'notizie') return { tab: ultimoTab === 'eventi' ? 'eventi' : 'home', vista: 'notizie' };
+    if (h.indexOf('notizia-') === 0) return { tab: ultimoTab === 'eventi' ? 'eventi' : 'home', vista: 'notizia', id: h.slice(8) };
     if (h.indexOf('luogo-') === 0) return { tab: ultimoTab, vista: 'luogo', id: h.slice(6) };
     if (h.indexOf('evento-') === 0) return { tab: 'eventi', vista: 'evento', id: h.slice(7) };
     if (h.indexOf('itinerario-') === 0) return { tab: ultimoTab === 'visit' ? 'visit' : 'home', vista: 'itinerario', id: h.slice(11) };
@@ -2039,6 +2196,9 @@
     }
     attivaSlider();
     if (suMappa) apriMappa();
+    // notizie del portale: in Notizie al massimo 5 minuti di ritardo, altrove 30
+    if (rotta.vista === 'notizie') caricaNotizie(5 * 60000);
+    else if (rotta.vista === 'home' || rotta.vista === 'eventi' || rotta.vista === 'notizia') caricaNotizie();
     var y = tornando && scorrimenti[location.hash] ? scorrimenti[location.hash] : 0;
     window.scrollTo(0, y);
   }
@@ -2054,7 +2214,7 @@
   function indietro() {
     if (pila.length > 1) { history.back(); return; }
     var r = rotta || leggiRotta();
-    var padre = { luogo: r.tab === 'home' ? 'home' : r.tab, evento: 'eventi', itinerario: 'itinerari', preferiti: 'info', torreSalsa: 'home' }[r.vista] || (r.tab === 'info' ? 'info' : 'home');
+    var padre = { luogo: r.tab === 'home' ? 'home' : r.tab, evento: 'eventi', itinerario: 'itinerari', preferiti: 'info', torreSalsa: 'home', notizia: 'notizie', notizie: r.tab === 'eventi' ? 'eventi' : 'home' }[r.vista] || (r.tab === 'info' ? 'info' : 'home');
     location.hash = padre === 'visit' ? 'visit' : padre;
   }
 
@@ -2097,6 +2257,9 @@
     } else if (az === 'condividi-evento') {
       var e = (DATA.eventi || []).filter(function (x) { return x.id === id; })[0];
       if (e) condividi(tx(e.titolo), dataEvento(e, true) + (e.daConfermare ? ' (' + t('daConfermare').toLowerCase() + ')' : '') + ' · ' + tx(e.luogo) + '\n' + tx(e.testo), urlEvento(e));
+    } else if (az === 'condividi-notizia') {
+      var nz = notizia(id);
+      if (nz) condividi(nz.titolo, nz.breve, nz.link || CFG.PORTALE);
     } else if (az === 'notifiche-attiva') {
       attivaNotifiche();
     } else if (az === 'notifiche-chiudi') {
@@ -2150,6 +2313,7 @@
     var h = 'home';
     if ((parti[0] === 'luogo' || parti[0] === 'scheda') && parti[1]) h = 'luogo-' + parti[1];
     else if (parti[0] === 'evento' && parti[1]) h = 'evento-' + parti[1];
+    else if (parti[0] === 'notizia' && parti[1]) h = 'notizia-' + parti[1];
     else if (parti[0] === 'itinerario' && parti[1]) h = 'itinerario-' + parti[1];
     else if (parti[0] === 'esplora') h = 'visit';
     else if (parti[0]) h = parti[0];
@@ -2205,7 +2369,7 @@
     avviaNativo();
     avviaNotifiche();
     controllaPromemoria();
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) controllaPromemoria(); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { controllaPromemoria(); caricaNotizie(); } });
     window.addEventListener('pageshow', controllaPromemoria);
     window.addEventListener('focus', controllaPromemoria);
   });
