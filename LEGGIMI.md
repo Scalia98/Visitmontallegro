@@ -18,6 +18,7 @@ Dentro l'app trovi, come in Agrigento InfoApp:
 - **Come arrivare** (auto, autobus Lumia e FlixBus, treno, aereo)
 - **Meteo** con previsioni a 7 giorni, onde e temperatura dell'acqua
 - **Mappa** con i luoghi e la tua posizione, **Eventi**, **Info utili** con emergenze e numeri
+- **Notizie**: gli ultimi articoli del portale Visit Montallegro, da soli, con foto e categoria (anche in home e in Eventi)
 - Italiano e inglese; funziona anche senza connessione (tranne mappa e meteo; le foto online vengono salvate nell'app quando la compila Codemagic)
 
 ---
@@ -77,6 +78,15 @@ L'app, a ogni apertura, scarica `www/data/contenuti.json` dal repository GitHub 
 1. Modifica `www/data/contenuti.json` su GitHub (eventi, luoghi, orari, foto, contatti, siti) e aumenta `"versione"`.
 2. Salva (Commit): alla prossima apertura tutti i telefoni vedono i contenuti nuovi. Le foto già salvate dentro l'app continuano a funzionare anche senza rete. Se hai aggiunto eventi, parte da sola la notifica agli iscritti (vedi «Notifiche»).
 3. Grafica e funzioni nuove (sezioni, pulsanti, colori) invece richiedono una nuova versione: avvia di nuovo il workflow su Codemagic e carica l'aggiornamento sugli store.
+
+### Notizie dal portale (automatiche)
+L'app mostra da sola gli ultimi 10 articoli pubblicati sul portale (WordPress → Articoli): in home la fila «Notizie», in Eventi «Notizie dal portale» e la pagina Notizie con l'articolo intero, la data, la categoria e la foto in evidenza.
+- Nell'app non c'è niente da fare: basta pubblicare l'articolo sul portale. L'app lo legge con l'API di WordPress (`NOTIZIE_URL` in `www/js/config.js`, con **www**: senza, il reindirizzamento del sito blocca la lettura dai browser).
+- Le notizie si aggiornano all'apertura dell'app e ogni 30 minuti (nella pagina Notizie ogni 5); l'ultima copia resta nel telefono e si legge anche senza rete.
+- Dal testo dell'articolo l'app tiene titoli, paragrafi, elenchi, citazioni, link e immagini; i link con lo sfondo (es. «Scarica il modulo») restano bottoni. Script, moduli e contenuti incorporati non passano.
+- Solo alcune categorie: `NOTIZIE_CATEGORIE` con gli id separati da virgola (Eventi 48, Cultura 45, Attualità 1, Comunità 62, Sport 46, Territorio 47, Turismo 60, Enogastronomia 61). Vuoto = tutte.
+- Link diretti a un articolo: `#notizia-<id>` nella web app, `visitmontallegro://notizia/<id>` nell'app installata (l'id è il numero dell'articolo in WordPress).
+- Le notifiche automatiche partono per gli eventi di `contenuti.json` (vedi «Notifiche»): un articolo che annuncia un evento va messo anche lì, così arriva l'avviso.
 
 ### Partner e soci
 - In home (riquadri «Pro Loco Montallegro»), in Info e in fondo a Mangiare, Dormire, Sapori, Servizi ed Esperienze ci sono **Diventa socio** e **Diventa partner**: pagine con WhatsApp, Chiama ed Email alla Pro Loco, con il messaggio già scritto.

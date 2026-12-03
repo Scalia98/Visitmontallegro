@@ -16,6 +16,13 @@ window.MONTALLEGRO_CONFIG = {
   PORTALE: 'https://visitmontallegrobovomarina.it',
   PRIVACY: 'privacy.html',
 
+  // Notizie dal portale: l'app mostra da sola gli ultimi articoli pubblicati su WordPress (Articoli → Aggiungi nuovo),
+  // con foto in evidenza e categoria. Va scritto con www: senza www il portale risponde con un reindirizzamento
+  // che i browser bloccano (CORS). Vuoto = sezione Notizie nascosta.
+  NOTIZIE_URL: 'https://www.visitmontallegrobovomarina.it/wp-json/wp/v2/posts',
+  // id delle categorie del portale da mostrare, separati da virgola (es. '48,45'); vuoto = tutte
+  NOTIZIE_CATEGORIE: '',
+
   // Versione web (GitHub Pages): si apre da qualsiasi telefono; finché mancano gli store, "Condividi l'app" manda questo link
   WEB_URL: 'https://scalia98.github.io/Visitmontallegro/',
 
