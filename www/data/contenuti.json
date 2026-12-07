@@ -1,5 +1,5 @@
 {
- "versione": "2026-11-30.02",
+ "versione": "2026-12-07.01",
  "_nota": "Contenuti di Visit Montallegro Bovo Marina. Ogni testo ha la versione it ed en. foto: percorso in www/img/foto/ oppure indirizzo https (Wikimedia Commons); fotoRiserva: indirizzo alternativo se il primo non si carica. lat/lng null = il luogo non compare sulla mappa; navigaA = punto dove portano le indicazioni stradali, se diverso dal segnaposto. Le categorie decidono in quale sezione compare una scheda. Le schede con \"fonte\": \"portale\" vengono dalla guida del portale (verificate a novembre 2026); quelle con \"fonte\": \"imposta\" vengono dall'elenco delle strutture registrate all'imposta di soggiorno di Montallegro (impostamontallegro.it); \"sotto\" è la sottocategoria usata per i filtri. Partner della Pro Loco: in una scheda \"partner\": true, oppure la data di scadenza \"AAAA-MM-GG\", la mette tra i partner (bollino, primi posti nella sua sezione, home «Consigliati dalla Pro Loco»). Il blocco \"proloco\" contiene quota socio e prezzo partner delle pagine Diventa socio e Diventa partner. Itinerari: \"tipo\" (piedi, bici, cavallo, mare, natura, cultura, sapori) decide il filtro e l'etichetta; \"dati\" (lunghezza, dislivello, difficoltà), \"traccia\" (link al percorso GPS) e \"consigli\" sono facoltativi; una tappa senza \"scheda\" è solo testo. Niente prezzi nell'app: al posto del prezzo una riga {\"tipo\": \"telefono\", \"it\": \"Per maggiori info\", \"tel\": \"numero\"}; il numero diventa un tasto per chiamare. Eventi: inizio/fine (AAAA-MM-GG); \"quando\" sostituisce le date calcolate quando non sono di seguito; \"gruppo\" lega un appuntamento al suo programma (l'evento con \"programma\": true elenca i suoi); \"evidenza\": true mette l'evento nella card «In evidenza» in home e in Eventi fino al giorno dell'evento, con \"occhiello\" e \"breve\"; \"contatto\" aggiunge WhatsApp e Chiama (\"messaggio\" è il testo già scritto); \"mappe\" aggiunge le indicazioni; \"scheda\" collega il luogo alla sua scheda; \"info\" sono righe come nelle schede; \"daConfermare\": true mette l'etichetta «Da confermare»; \"ora\" è l'orario scritto per lingua, accanto alla data. Una slide della home con \"fino\" sparisce dopo quella data. Eventi: \"programmaNota\" (it/en) è la riga che compare sotto il programma di un evento con \"programma\": true, per dire che arrivano altri appuntamenti.",
  "paese": {
   "lat": 37.39385,
@@ -10166,8 +10166,8 @@
     "en": "Got an event to suggest for Christmas in Montallegro? Write to us at prolocomontallegro@gmail.com"
    },
    "testo": {
-    "it": "Dal 19 dicembre al 6 gennaio Montallegro festeggia il Natale. Per ora sono confermati quattro appuntamenti: Montallegro Legge · Xmas Edition con Felice Cavallaro il 19 dicembre e con Alessandro Cutrona il 6 gennaio, il Concerto di Natale con gli Zagara Swing e lo Spettacolo di Natale.",
-    "en": "From 19 December to 6 January Montallegro celebrates Christmas. Four events are confirmed so far: Montallegro Legge · Xmas Edition with Felice Cavallaro on 19 December and with Alessandro Cutrona on 6 January, the Christmas concert with Zagara Swing and the Christmas Show."
+    "it": "Dal 19 dicembre al 6 gennaio Montallegro festeggia il Natale. Per ora sono confermati cinque appuntamenti: Montallegro Legge · Xmas Edition con Felice Cavallaro il 19 dicembre e con Alessandro Cutrona il 6 gennaio, il Concerto di Natale con gli Zagara Swing, lo spettacolo di danza e sport della palestra di Maurizio e Ornella il 22 dicembre e lo Spettacolo di Natale dedicato alla pace il 23.",
+    "en": "From 19 December to 6 January Montallegro celebrates Christmas. Five events are confirmed so far: Montallegro Legge · Xmas Edition with Felice Cavallaro on 19 December and with Alessandro Cutrona on 6 January, the Christmas concert with Zagara Swing, the dance and sport show by Maurizio and Ornella's gym on 22 December and the Christmas Show dedicated to peace on the 23rd."
    },
    "info": [
     {
@@ -10240,6 +10240,46 @@
     "en": "Christmas in swing time: Zagara Swing bring their Christmas concert to town. An evening for all ages, with live music to warm up the holidays."
    },
    "mappe": "Aula Multimediale Ercole Longo, Viale della Vittoria, 105, 92010 Montallegro (AG)"
+  },
+  {
+   "id": "danza-sport-natale-2026",
+   "gruppo": "natale-2026",
+   "foto": "img/foto/natale-danza-sport.jpg",
+   "inizio": "2026-12-22",
+   "fine": "2026-12-22",
+   "titolo": {
+    "it": "Spettacolo di danza e sport",
+    "en": "Dance and sport show"
+   },
+   "occhiello": {
+    "it": "Con la palestra di Maurizio e Ornella",
+    "en": "With Maurizio and Ornella's gym"
+   },
+   "luogo": {
+    "it": "Aula Multimediale Ercole Longo, Montallegro",
+    "en": "Aula Multimediale Ercole Longo, Montallegro"
+   },
+   "contatto": "pro-loco",
+   "testo": {
+    "it": "Danza, arti marziali, ginnastica artistica, balli di gruppo e Zumba: gli allievi della palestra di Maurizio e Ornella portano in scena il loro spettacolo di Natale. Il giorno dopo, il 23 dicembre, nella stessa aula c'è lo Spettacolo di Natale dedicato alla pace.",
+    "en": "Dance, martial arts, artistic gymnastics, group dances and Zumba: the students of Maurizio and Ornella's gym put on their Christmas show. The next day, 23 December, the same hall hosts the Christmas Show dedicated to peace."
+   },
+   "mappe": "Aula Multimediale Ercole Longo, Viale della Vittoria, 105, 92010 Montallegro (AG)",
+   "evidenza": true,
+   "breve": {
+    "it": "Danza, arti marziali, ginnastica artistica, balli di gruppo e Zumba con gli allievi della palestra di Maurizio e Ornella.",
+    "en": "Dance, martial arts, artistic gymnastics, group dances and Zumba with the students of Maurizio and Ornella's gym."
+   },
+   "ora": {
+    "it": "ore 20:00",
+    "en": "8 pm"
+   },
+   "locandina": "img/foto/natale-danza-sport-locandina.jpg",
+   "scheda": "aula-multimediale-ercole-longo",
+   "notifica": {
+    "it": "Martedì 22 dicembre alle 20:00, all'Aula Multimediale Ercole Longo: danza, arti marziali, ginnastica artistica, balli di gruppo e Zumba con gli allievi della palestra di Maurizio e Ornella.",
+    "en": "Tuesday 22 December at 8 pm, at the Aula Multimediale Ercole Longo: dance, martial arts, artistic gymnastics, group dances and Zumba with the students of Maurizio and Ornella's gym."
+   }
   },
   {
    "id": "spettacolo-natale-2026",
