@@ -1,5 +1,5 @@
 {
- "versione": "2026-12-07.01",
+ "versione": "2026-12-14.01",
  "_nota": "Contenuti di Visit Montallegro Bovo Marina. Ogni testo ha la versione it ed en. foto: percorso in www/img/foto/ oppure indirizzo https (Wikimedia Commons); fotoRiserva: indirizzo alternativo se il primo non si carica. lat/lng null = il luogo non compare sulla mappa; navigaA = punto dove portano le indicazioni stradali, se diverso dal segnaposto. Le categorie decidono in quale sezione compare una scheda. Le schede con \"fonte\": \"portale\" vengono dalla guida del portale (verificate a novembre 2026); quelle con \"fonte\": \"imposta\" vengono dall'elenco delle strutture registrate all'imposta di soggiorno di Montallegro (impostamontallegro.it); \"sotto\" è la sottocategoria usata per i filtri. Partner della Pro Loco: in una scheda \"partner\": true, oppure la data di scadenza \"AAAA-MM-GG\", la mette tra i partner (bollino, primi posti nella sua sezione, home «Consigliati dalla Pro Loco»). Il blocco \"proloco\" contiene quota socio e prezzo partner delle pagine Diventa socio e Diventa partner. Itinerari: \"tipo\" (piedi, bici, cavallo, mare, natura, cultura, sapori) decide il filtro e l'etichetta; \"dati\" (lunghezza, dislivello, difficoltà), \"traccia\" (link al percorso GPS) e \"consigli\" sono facoltativi; una tappa senza \"scheda\" è solo testo. Niente prezzi nell'app: al posto del prezzo una riga {\"tipo\": \"telefono\", \"it\": \"Per maggiori info\", \"tel\": \"numero\"}; il numero diventa un tasto per chiamare. Eventi: inizio/fine (AAAA-MM-GG); \"quando\" sostituisce le date calcolate quando non sono di seguito; \"gruppo\" lega un appuntamento al suo programma (l'evento con \"programma\": true elenca i suoi); \"evidenza\": true mette l'evento nella card «In evidenza» in home e in Eventi fino al giorno dell'evento, con \"occhiello\" e \"breve\"; \"contatto\" aggiunge WhatsApp e Chiama (\"messaggio\" è il testo già scritto); \"mappe\" aggiunge le indicazioni; \"scheda\" collega il luogo alla sua scheda; \"info\" sono righe come nelle schede; \"daConfermare\": true mette l'etichetta «Da confermare»; \"ora\" è l'orario scritto per lingua, accanto alla data. Una slide della home con \"fino\" sparisce dopo quella data. Eventi: \"programmaNota\" (it/en) è la riga che compare sotto il programma di un evento con \"programma\": true, per dire che arrivano altri appuntamenti.",
  "paese": {
   "lat": 37.39385,
@@ -94,15 +94,15 @@
    "fino": "2027-01-06",
    "link": "#evento-natale-2026",
    "occhiello": {
-    "it": "19 dicembre – 6 gennaio",
-    "en": "19 December – 6 January"
+    "it": "16 dicembre – 6 gennaio",
+    "en": "16 December – 6 January"
    },
    "titolo": {
     "it": "Natale",
     "en": "Christmas"
    },
    "sottotitolo": {
-    "it": "a Montallegro",
+    "it": "Montallegrese",
     "en": "in Montallegro"
    },
    "bottone": {
@@ -116,11 +116,11 @@
     "link": "#evento-natale-2026",
     "fino": "2027-01-06",
     "occhiello": {
-     "it": "19 dicembre – 6 gennaio",
-     "en": "19 December – 6 January"
+     "it": "16 dicembre – 6 gennaio",
+     "en": "16 December – 6 January"
     },
     "titolo": {
-     "it": "Natale a Montallegro: il programma",
+     "it": "Natale Montallegrese: il programma",
      "en": "Christmas in Montallegro: the programme"
     }
    },
@@ -10148,10 +10148,10 @@
    "id": "natale-2026",
    "programma": true,
    "foto": "img/foto/natale-2026-luminarie.jpg",
-   "inizio": "2026-12-19",
+   "inizio": "2026-12-16",
    "fine": "2027-01-06",
    "titolo": {
-    "it": "Natale a Montallegro",
+    "it": "Natale Montallegrese",
     "en": "Christmas in Montallegro"
    },
    "luogo": {
@@ -10161,13 +10161,13 @@
    "organizza": "Pro Loco Montallegro APS",
    "contatto": "pro-loco",
    "richiamo": {
-    "id": "2026-11-25-proponi-evento",
-    "it": "Hai un evento da proporre per il Natale a Montallegro? Scrivici a prolocomontallegro@gmail.com",
-    "en": "Got an event to suggest for Christmas in Montallegro? Write to us at prolocomontallegro@gmail.com"
+    "id": "2026-12-14-calendario-completo",
+    "it": "Il calendario completo è nell'app: 14 appuntamenti dal 16 dicembre al 6 gennaio, con cinema, mercatini in piazza, arti circensi, tombola e danza.",
+    "en": "The full calendar is in the app: 14 events from 16 December to 6 January, with films, Christmas markets, a circus show, tombola and dance."
    },
    "testo": {
-    "it": "Dal 19 dicembre al 6 gennaio Montallegro festeggia il Natale. Per ora sono confermati cinque appuntamenti: Montallegro Legge · Xmas Edition con Felice Cavallaro il 19 dicembre e con Alessandro Cutrona il 6 gennaio, il Concerto di Natale con gli Zagara Swing, lo spettacolo di danza e sport della palestra di Maurizio e Ornella il 22 dicembre e lo Spettacolo di Natale dedicato alla pace il 23.",
-    "en": "From 19 December to 6 January Montallegro celebrates Christmas. Five events are confirmed so far: Montallegro Legge · Xmas Edition with Felice Cavallaro on 19 December and with Alessandro Cutrona on 6 January, the Christmas concert with Zagara Swing, the dance and sport show by Maurizio and Ornella's gym on 22 December and the Christmas Show dedicated to peace on the 23rd."
+    "it": "Dal 16 dicembre al 6 gennaio Montallegro festeggia con il Natale Montallegrese della Pro Loco: cinema, letture, musica, spettacoli e intrattenimento per i bambini all'Aula Multimediale Ercole Longo. Dal 27 al 30 dicembre in Piazza Giovanni Paolo II ci sono i mercatini di Natale, con show cooking, laboratori di ceramica, premiazione dei presepi, animazione per bambini e la casetta di Babbo Natale; in quei giorni è aperto anche il Museo della Civiltà Contadina. Gli orari che mancano arrivano qui appena sono decisi.",
+    "en": "From 16 December to 6 January Montallegro celebrates with the Pro Loco's Natale Montallegrese: films, book talks, music, shows and entertainment for children at the Aula Multimediale Ercole Longo. From 27 to 30 December the Christmas markets fill Piazza Giovanni Paolo II, with show cooking, ceramics workshops, a nativity scene award, children's entertainment and Santa's house; on those days the Museo della Civiltà Contadina is open too. Missing times will be added here as soon as they're set."
    },
    "info": [
     {
@@ -10178,9 +10178,74 @@
     }
    ],
    "programmaNota": {
-    "it": "Tanti altri eventi stanno arrivando",
-    "en": "Many more events are on the way"
-   }
+    "it": "Gli orari che mancano arrivano appena sono decisi",
+    "en": "Missing times will be added as soon as they're set"
+   },
+   "locandina": "img/foto/natale-montallegrese-calendario.jpg"
+  },
+  {
+   "id": "circolo-meli-occhi-nuovi-2026",
+   "gruppo": "natale-2026",
+   "foto": "img/foto/natale-meli-occhi-nuovi.jpg",
+   "inizio": "2026-12-16",
+   "fine": "2026-12-16",
+   "titolo": {
+    "it": "«Occhi nuovi» di Gero Miceli",
+    "en": "«Occhi nuovi» by Gero Miceli"
+   },
+   "occhiello": {
+    "it": "Circolo Giovanni Meli",
+    "en": "Circolo Giovanni Meli"
+   },
+   "luogo": {
+    "it": "Aula Multimediale Ercole Longo, Montallegro",
+    "en": "Aula Multimediale Ercole Longo, Montallegro"
+   },
+   "scheda": "aula-multimediale-ercole-longo",
+   "mappe": "Aula Multimediale Ercole Longo, Viale della Vittoria, 105, 92010 Montallegro (AG)",
+   "contatto": "pro-loco",
+   "testo": {
+    "it": "Il Natale Montallegrese si apre con il Circolo Giovanni Meli, che proietta il film «Occhi nuovi» di Gero Miceli all'Aula Multimediale Ercole Longo. L'orario sarà comunicato appena definito.",
+    "en": "Natale Montallegrese opens with the Circolo Giovanni Meli, screening the film «Occhi nuovi» by Gero Miceli at the Aula Multimediale Ercole Longo. The time will be announced as soon as it's set."
+   },
+   "breve": {
+    "it": "Il Circolo Giovanni Meli proietta il film «Occhi nuovi» di Gero Miceli.",
+    "en": "The Circolo Giovanni Meli screens the film «Occhi nuovi» by Gero Miceli."
+   },
+   "locandina": "img/foto/circolo-meli-occhi-nuovi-locandina.jpg",
+   "notifica": false
+  },
+  {
+   "id": "cinema-allegro-eroi-natale-2026",
+   "gruppo": "natale-2026",
+   "foto": "img/foto/natale-cinema-allegro.jpg",
+   "inizio": "2026-12-18",
+   "fine": "2026-12-18",
+   "titolo": {
+    "it": "«Gli eroi del Natale»",
+    "en": "«Gli eroi del Natale»"
+   },
+   "occhiello": {
+    "it": "Cinema Allegro",
+    "en": "Cinema Allegro"
+   },
+   "luogo": {
+    "it": "Aula Multimediale Ercole Longo, Montallegro",
+    "en": "Aula Multimediale Ercole Longo, Montallegro"
+   },
+   "scheda": "aula-multimediale-ercole-longo",
+   "mappe": "Aula Multimediale Ercole Longo, Viale della Vittoria, 105, 92010 Montallegro (AG)",
+   "contatto": "pro-loco",
+   "testo": {
+    "it": "Torna Cinema Allegro con un film di Natale: all'Aula Multimediale Ercole Longo si proietta «Gli eroi del Natale». L'orario sarà comunicato appena definito.",
+    "en": "Cinema Allegro is back with a Christmas film: «Gli eroi del Natale» is screened at the Aula Multimediale Ercole Longo. The time will be announced as soon as it's set."
+   },
+   "breve": {
+    "it": "Cinema Allegro proietta il film «Gli eroi del Natale».",
+    "en": "Cinema Allegro screens the film «Gli eroi del Natale»."
+   },
+   "locandina": "img/foto/cinema-allegro-eroi-natale-locandina.jpg",
+   "notifica": false
   },
   {
    "id": "montallegro-legge-xmas-2026",
@@ -10295,7 +10360,7 @@
     "it": "Aula Multimediale Ercole Longo, Montallegro",
     "en": "Aula Multimediale Ercole Longo, Montallegro"
    },
-   "organizza": "Pro Loco Montallegro APS",
+   "organizza": "Equippers Montallegro",
    "contatto": "pro-loco",
    "testo": {
     "it": "Uno spettacolo di Natale dedicato alla pace. Il palco è di chi sale: canta, suona, recita una poesia anche in siciliano o fai ridere il pubblico.",
@@ -10322,6 +10387,231 @@
     "it": "Dedicato alla pace: mercoledì 23 dicembre alle 20:30, all'Aula Multimediale Ercole Longo. Ecco la locandina.",
     "en": "Dedicated to peace: Wednesday 23 December at 8:30 pm, at the Aula Multimediale Ercole Longo. Here's the poster."
    }
+  },
+  {
+   "id": "mercatini-natale-2026",
+   "gruppo": "natale-2026",
+   "foto": "img/foto/natale-mercatini.jpg",
+   "inizio": "2026-12-27",
+   "fine": "2026-12-30",
+   "titolo": {
+    "it": "Mercatini di Natale",
+    "en": "Christmas markets"
+   },
+   "occhiello": {
+    "it": "Piazza Giovanni Paolo II",
+    "en": "Piazza Giovanni Paolo II"
+   },
+   "luogo": {
+    "it": "Piazza Giovanni Paolo II, Montallegro",
+    "en": "Piazza Giovanni Paolo II, Montallegro"
+   },
+   "mappe": "Piazza Giovanni Paolo II, 92010 Montallegro (AG)",
+   "contatto": "pro-loco",
+   "testo": {
+    "it": "Dal 27 al 30 dicembre Piazza Giovanni Paolo II si riempie con i mercatini di Natale. Domenica 27 ci sono lo show cooking e il laboratorio di ceramica con la premiazione dei presepi; ci sono anche animazione per bambini e la casetta di Babbo Natale. Mercoledì 30, nell'ultima giornata, si gioca la tombola natalizia. Nei giorni dei mercatini è aperto anche il Museo della Civiltà Contadina. Gli orari saranno comunicati appena definiti.",
+    "en": "From 27 to 30 December the Christmas markets fill Piazza Giovanni Paolo II. On Sunday 27 there are show cooking and the ceramics workshop with the nativity scene award; there are also children's entertainment and Santa's house. On Wednesday 30, the last day, it's time for the Christmas tombola. During the market days the Museo della Civiltà Contadina is open too. Times will be announced as soon as they're set."
+   },
+   "breve": {
+    "it": "Quattro giorni in piazza con show cooking, ceramica, presepi, animazione per bambini e la casetta di Babbo Natale.",
+    "en": "Four days in the square with show cooking, ceramics, nativity scenes, children's entertainment and Santa's house."
+   },
+   "locandina": "img/foto/mercatini-natale-locandina.jpg",
+   "notifica": false,
+   "evidenza": true,
+   "organizza": "Pro Loco Montallegro APS"
+  },
+  {
+   "id": "arti-circensi-natale-2026",
+   "gruppo": "natale-2026",
+   "foto": "img/foto/natale-arti-circensi.jpg",
+   "inizio": "2026-12-28",
+   "fine": "2026-12-28",
+   "titolo": {
+    "it": "Spettacolo di arti circensi",
+    "en": "Circus arts show"
+   },
+   "occhiello": {
+    "it": "Spettacolo dal vivo",
+    "en": "Live show"
+   },
+   "luogo": {
+    "it": "Aula Multimediale Ercole Longo, Montallegro",
+    "en": "Aula Multimediale Ercole Longo, Montallegro"
+   },
+   "scheda": "aula-multimediale-ercole-longo",
+   "mappe": "Aula Multimediale Ercole Longo, Viale della Vittoria, 105, 92010 Montallegro (AG)",
+   "contatto": "pro-loco",
+   "testo": {
+    "it": "Nei giorni dei mercatini di Natale arriva uno spettacolo dal vivo di arti circensi, all'Aula Multimediale Ercole Longo. L'orario sarà comunicato appena definito.",
+    "en": "During the Christmas market days, a live circus arts show comes to the Aula Multimediale Ercole Longo. The time will be announced as soon as it's set."
+   },
+   "breve": {
+    "it": "Uno spettacolo dal vivo di arti circensi nei giorni dei mercatini di Natale.",
+    "en": "A live circus arts show during the Christmas market days."
+   },
+   "locandina": "img/foto/arti-circensi-locandina.jpg",
+   "notifica": false
+  },
+  {
+   "id": "dimora-moviti-natale-2026",
+   "gruppo": "natale-2026",
+   "foto": "img/foto/natale-moviti.jpg",
+   "inizio": "2026-12-29",
+   "fine": "2026-12-29",
+   "titolo": {
+    "it": "Natale Dimora e Moviti",
+    "en": "Natale Dimora e Moviti"
+   },
+   "occhiello": {
+    "it": "Per i bambini",
+    "en": "For children"
+   },
+   "luogo": {
+    "it": "Aula Multimediale Ercole Longo, Montallegro",
+    "en": "Aula Multimediale Ercole Longo, Montallegro"
+   },
+   "scheda": "aula-multimediale-ercole-longo",
+   "mappe": "Aula Multimediale Ercole Longo, Viale della Vittoria, 105, 92010 Montallegro (AG)",
+   "contatto": "pro-loco",
+   "testo": {
+    "it": "Natale Dimora e Moviti è l'appuntamento di intrattenimento per i bambini del Natale Montallegrese, all'Aula Multimediale Ercole Longo. L'orario sarà comunicato appena definito.",
+    "en": "Natale Dimora e Moviti is the Natale Montallegrese entertainment for children, at the Aula Multimediale Ercole Longo. The time will be announced as soon as it's set."
+   },
+   "breve": {
+    "it": "Intrattenimento per i bambini nel Natale Montallegrese.",
+    "en": "Entertainment for children during Natale Montallegrese."
+   },
+   "locandina": "img/foto/dimora-moviti-locandina.jpg",
+   "notifica": false
+  },
+  {
+   "id": "tombola-natale-2026",
+   "gruppo": "natale-2026",
+   "foto": "img/foto/natale-tombola.jpg",
+   "inizio": "2026-12-30",
+   "fine": "2026-12-30",
+   "titolo": {
+    "it": "Tombola natalizia",
+    "en": "Christmas tombola"
+   },
+   "occhiello": {
+    "it": "Ultimo giorno dei mercatini",
+    "en": "Last day of the markets"
+   },
+   "luogo": {
+    "it": "Aula Multimediale Ercole Longo, Montallegro",
+    "en": "Aula Multimediale Ercole Longo, Montallegro"
+   },
+   "scheda": "aula-multimediale-ercole-longo",
+   "mappe": "Aula Multimediale Ercole Longo, Viale della Vittoria, 105, 92010 Montallegro (AG)",
+   "contatto": "pro-loco",
+   "testo": {
+    "it": "Nell'ultima giornata dei mercatini di Natale si gioca la tombola natalizia, all'Aula Multimediale Ercole Longo. L'orario sarà comunicato appena definito.",
+    "en": "On the last day of the Christmas markets it's time for tombola, the Italian Christmas bingo, at the Aula Multimediale Ercole Longo. The time will be announced as soon as it's set."
+   },
+   "breve": {
+    "it": "La tombola di Natale nell'ultima giornata dei mercatini.",
+    "en": "Tombola, the Italian Christmas bingo, on the last day of the markets."
+   },
+   "locandina": "img/foto/tombola-natalizia-locandina.jpg",
+   "notifica": false
+  },
+  {
+   "id": "circolo-meli-2027",
+   "gruppo": "natale-2026",
+   "foto": "img/foto/natale-meli-cultura.jpg",
+   "inizio": "2027-01-03",
+   "fine": "2027-01-03",
+   "titolo": {
+    "it": "Circolo Giovanni Meli",
+    "en": "Circolo Giovanni Meli"
+   },
+   "occhiello": {
+    "it": "Attività culturali",
+    "en": "Cultural activities"
+   },
+   "luogo": {
+    "it": "Aula Multimediale Ercole Longo, Montallegro",
+    "en": "Aula Multimediale Ercole Longo, Montallegro"
+   },
+   "scheda": "aula-multimediale-ercole-longo",
+   "mappe": "Aula Multimediale Ercole Longo, Viale della Vittoria, 105, 92010 Montallegro (AG)",
+   "contatto": "pro-loco",
+   "testo": {
+    "it": "Il Circolo Giovanni Meli torna nel Natale Montallegrese con un appuntamento di attività culturali all'Aula Multimediale Ercole Longo. L'orario sarà comunicato appena definito.",
+    "en": "The Circolo Giovanni Meli returns to Natale Montallegrese with cultural activities at the Aula Multimediale Ercole Longo. The time will be announced as soon as it's set."
+   },
+   "breve": {
+    "it": "Il secondo appuntamento del Circolo Giovanni Meli, con attività culturali.",
+    "en": "The Circolo Giovanni Meli's second event, with cultural activities."
+   },
+   "locandina": "img/foto/circolo-meli-2027-locandina.jpg",
+   "notifica": false
+  },
+  {
+   "id": "danza-inizio-anno-2027",
+   "gruppo": "natale-2026",
+   "foto": "img/foto/natale-danza-inizio-anno.jpg",
+   "inizio": "2027-01-04",
+   "fine": "2027-01-04",
+   "titolo": {
+    "it": "Spettacolo di danza di inizio anno",
+    "en": "New Year dance show"
+   },
+   "occhiello": {
+    "it": "Con Antonino Piruzzo",
+    "en": "With Antonino Piruzzo"
+   },
+   "luogo": {
+    "it": "Aula Multimediale Ercole Longo, Montallegro",
+    "en": "Aula Multimediale Ercole Longo, Montallegro"
+   },
+   "scheda": "aula-multimediale-ercole-longo",
+   "mappe": "Aula Multimediale Ercole Longo, Viale della Vittoria, 105, 92010 Montallegro (AG)",
+   "contatto": "pro-loco",
+   "testo": {
+    "it": "Il 2027 si apre a passo di danza: lo spettacolo di inizio anno con Antonino Piruzzo, all'Aula Multimediale Ercole Longo. L'orario sarà comunicato appena definito.",
+    "en": "2027 opens with dance: the New Year show with Antonino Piruzzo, at the Aula Multimediale Ercole Longo. The time will be announced as soon as it's set."
+   },
+   "breve": {
+    "it": "Il nuovo anno si apre con uno spettacolo di danza con Antonino Piruzzo.",
+    "en": "The new year opens with a dance show with Antonino Piruzzo."
+   },
+   "locandina": "img/foto/danza-inizio-anno-locandina.jpg",
+   "notifica": false
+  },
+  {
+   "id": "cinema-allegro-2027",
+   "gruppo": "natale-2026",
+   "foto": "img/foto/natale-cinema-allegro-gennaio.jpg",
+   "inizio": "2027-01-05",
+   "fine": "2027-01-05",
+   "titolo": {
+    "it": "Cinema Allegro",
+    "en": "Cinema Allegro"
+   },
+   "occhiello": {
+    "it": "Proiezione cinematografica",
+    "en": "Film screening"
+   },
+   "luogo": {
+    "it": "Aula Multimediale Ercole Longo, Montallegro",
+    "en": "Aula Multimediale Ercole Longo, Montallegro"
+   },
+   "scheda": "aula-multimediale-ercole-longo",
+   "mappe": "Aula Multimediale Ercole Longo, Viale della Vittoria, 105, 92010 Montallegro (AG)",
+   "contatto": "pro-loco",
+   "testo": {
+    "it": "Cinema Allegro torna all'Aula Multimediale Ercole Longo con una nuova proiezione cinematografica, alla vigilia dell'Epifania. L'orario sarà comunicato appena definito.",
+    "en": "Cinema Allegro returns to the Aula Multimediale Ercole Longo with a new film screening, on the eve of Epiphany. The time will be announced as soon as it's set."
+   },
+   "breve": {
+    "it": "Un'altra serata di cinema con Cinema Allegro.",
+    "en": "Another film night with Cinema Allegro."
+   },
+   "locandina": "img/foto/cinema-allegro-gennaio-locandina.jpg",
+   "notifica": false
   },
   {
    "id": "montallegro-legge-xmas-2027",
