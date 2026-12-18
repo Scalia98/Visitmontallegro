@@ -1,5 +1,5 @@
 {
- "versione": "2026-12-14.01",
+ "versione": "2026-12-18.01",
  "_nota": "Contenuti di Visit Montallegro Bovo Marina. Ogni testo ha la versione it ed en. foto: percorso in www/img/foto/ oppure indirizzo https (Wikimedia Commons); fotoRiserva: indirizzo alternativo se il primo non si carica. lat/lng null = il luogo non compare sulla mappa; navigaA = punto dove portano le indicazioni stradali, se diverso dal segnaposto. Le categorie decidono in quale sezione compare una scheda. Le schede con \"fonte\": \"portale\" vengono dalla guida del portale (verificate a novembre 2026); quelle con \"fonte\": \"imposta\" vengono dall'elenco delle strutture registrate all'imposta di soggiorno di Montallegro (impostamontallegro.it); \"sotto\" è la sottocategoria usata per i filtri. Partner della Pro Loco: in una scheda \"partner\": true, oppure la data di scadenza \"AAAA-MM-GG\", la mette tra i partner (bollino, primi posti nella sua sezione, home «Consigliati dalla Pro Loco»). Il blocco \"proloco\" contiene quota socio e prezzo partner delle pagine Diventa socio e Diventa partner. Itinerari: \"tipo\" (piedi, bici, cavallo, mare, natura, cultura, sapori) decide il filtro e l'etichetta; \"dati\" (lunghezza, dislivello, difficoltà), \"traccia\" (link al percorso GPS) e \"consigli\" sono facoltativi; una tappa senza \"scheda\" è solo testo. Niente prezzi nell'app: al posto del prezzo una riga {\"tipo\": \"telefono\", \"it\": \"Per maggiori info\", \"tel\": \"numero\"}; il numero diventa un tasto per chiamare. Eventi: inizio/fine (AAAA-MM-GG); \"quando\" sostituisce le date calcolate quando non sono di seguito; \"gruppo\" lega un appuntamento al suo programma (l'evento con \"programma\": true elenca i suoi); \"evidenza\": true mette l'evento nella card «In evidenza» in home e in Eventi fino al giorno dell'evento, con \"occhiello\" e \"breve\"; \"contatto\" aggiunge WhatsApp e Chiama (\"messaggio\" è il testo già scritto); \"mappe\" aggiunge le indicazioni; \"scheda\" collega il luogo alla sua scheda; \"info\" sono righe come nelle schede; \"daConfermare\": true mette l'etichetta «Da confermare»; \"ora\" è l'orario scritto per lingua, accanto alla data. Una slide della home con \"fino\" sparisce dopo quella data. Eventi: \"programmaNota\" (it/en) è la riga che compare sotto il programma di un evento con \"programma\": true, per dire che arrivano altri appuntamenti.",
  "paese": {
   "lat": 37.39385,
@@ -10221,13 +10221,17 @@
    "foto": "img/foto/natale-cinema-allegro.jpg",
    "inizio": "2026-12-18",
    "fine": "2026-12-18",
+   "ora": {
+    "it": "ore 19:30",
+    "en": "7:30 pm"
+   },
    "titolo": {
     "it": "«Gli eroi del Natale»",
     "en": "«Gli eroi del Natale»"
    },
    "occhiello": {
-    "it": "Cinema Allegro",
-    "en": "Cinema Allegro"
+    "it": "Cinema Allegro · Pizza and Movie",
+    "en": "Cinema Allegro · Pizza and Movie"
    },
    "luogo": {
     "it": "Aula Multimediale Ercole Longo, Montallegro",
@@ -10237,15 +10241,20 @@
    "mappe": "Aula Multimediale Ercole Longo, Viale della Vittoria, 105, 92010 Montallegro (AG)",
    "contatto": "pro-loco",
    "testo": {
-    "it": "Torna Cinema Allegro con un film di Natale: all'Aula Multimediale Ercole Longo si proietta «Gli eroi del Natale». L'orario sarà comunicato appena definito.",
-    "en": "Cinema Allegro is back with a Christmas film: «Gli eroi del Natale» is screened at the Aula Multimediale Ercole Longo. The time will be announced as soon as it's set."
+    "it": "Cinema Allegro, in un'edizione speciale curata da Equippers Montallegro, diventa Pizza and Movie: alle 19:30 si cena tutti insieme con la pizza, poi popcorn e «Gli eroi del Natale», il film d'animazione che racconta la nascita di Gesù con gli occhi degli animali. La serata è per ragazzi e ragazze dagli 8 ai 18 anni: porta una coperta e, se vuoi, un amico. Si finisce verso le 22.",
+    "en": "Cinema Allegro, in a special edition by Equippers Montallegro, becomes Pizza and Movie: at 7:30 pm everyone has pizza together, then popcorn and «Gli eroi del Natale» (The Star), the animated film that tells the birth of Jesus through the eyes of the animals. The evening is for boys and girls aged 8 to 18: bring a blanket and, if you like, a friend. It ends around 10 pm."
    },
    "breve": {
-    "it": "Cinema Allegro proietta il film «Gli eroi del Natale».",
-    "en": "Cinema Allegro screens the film «Gli eroi del Natale»."
+    "it": "Pizza tutti insieme e poi il film «Gli eroi del Natale», per ragazzi dagli 8 ai 18 anni.",
+    "en": "Pizza together, then the film «Gli eroi del Natale», for ages 8 to 18."
    },
    "locandina": "img/foto/cinema-allegro-eroi-natale-locandina.jpg",
-   "notifica": false
+   "organizza": "Equippers Montallegro con la Pro Loco Montallegro APS",
+   "richiamo": {
+    "id": "2026-12-18-stasera",
+    "it": "Stasera alle 19:30 all'Aula Multimediale Ercole Longo c'è Pizza and Movie: si cena insieme, poi popcorn e film. Per ragazzi dagli 8 ai 18 anni",
+    "en": "Tonight at 7:30 pm at the Aula Multimediale Ercole Longo: Pizza and Movie, dinner together, then popcorn and the film. For ages 8 to 18"
+   }
   },
   {
    "id": "montallegro-legge-xmas-2026",
