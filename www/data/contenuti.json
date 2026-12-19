@@ -1,5 +1,5 @@
 {
- "versione": "2026-12-18.01",
+ "versione": "2026-12-19.01",
  "_nota": "Contenuti di Visit Montallegro Bovo Marina. Ogni testo ha la versione it ed en. foto: percorso in www/img/foto/ oppure indirizzo https (Wikimedia Commons); fotoRiserva: indirizzo alternativo se il primo non si carica. lat/lng null = il luogo non compare sulla mappa; navigaA = punto dove portano le indicazioni stradali, se diverso dal segnaposto. Le categorie decidono in quale sezione compare una scheda. Le schede con \"fonte\": \"portale\" vengono dalla guida del portale (verificate a novembre 2026); quelle con \"fonte\": \"imposta\" vengono dall'elenco delle strutture registrate all'imposta di soggiorno di Montallegro (impostamontallegro.it); \"sotto\" è la sottocategoria usata per i filtri. Partner della Pro Loco: in una scheda \"partner\": true, oppure la data di scadenza \"AAAA-MM-GG\", la mette tra i partner (bollino, primi posti nella sua sezione, home «Consigliati dalla Pro Loco»). Il blocco \"proloco\" contiene quota socio e prezzo partner delle pagine Diventa socio e Diventa partner. Itinerari: \"tipo\" (piedi, bici, cavallo, mare, natura, cultura, sapori) decide il filtro e l'etichetta; \"dati\" (lunghezza, dislivello, difficoltà), \"traccia\" (link al percorso GPS) e \"consigli\" sono facoltativi; una tappa senza \"scheda\" è solo testo. Niente prezzi nell'app: al posto del prezzo una riga {\"tipo\": \"telefono\", \"it\": \"Per maggiori info\", \"tel\": \"numero\"}; il numero diventa un tasto per chiamare. Eventi: inizio/fine (AAAA-MM-GG); \"quando\" sostituisce le date calcolate quando non sono di seguito; \"gruppo\" lega un appuntamento al suo programma (l'evento con \"programma\": true elenca i suoi); \"evidenza\": true mette l'evento nella card «In evidenza» in home e in Eventi fino al giorno dell'evento, con \"occhiello\" e \"breve\"; \"contatto\" aggiunge WhatsApp e Chiama (\"messaggio\" è il testo già scritto); \"mappe\" aggiunge le indicazioni; \"scheda\" collega il luogo alla sua scheda; \"info\" sono righe come nelle schede; \"daConfermare\": true mette l'etichetta «Da confermare»; \"ora\" è l'orario scritto per lingua, accanto alla data. Una slide della home con \"fino\" sparisce dopo quella data. Eventi: \"programmaNota\" (it/en) è la riga che compare sotto il programma di un evento con \"programma\": true, per dire che arrivano altri appuntamenti.",
  "paese": {
   "lat": 37.39385,
@@ -10166,8 +10166,8 @@
     "en": "The full calendar is in the app: 14 events from 16 December to 6 January, with films, Christmas markets, a circus show, tombola and dance."
    },
    "testo": {
-    "it": "Dal 16 dicembre al 6 gennaio Montallegro festeggia con il Natale Montallegrese della Pro Loco: cinema, letture, musica, spettacoli e intrattenimento per i bambini all'Aula Multimediale Ercole Longo. Dal 27 al 30 dicembre in Piazza Giovanni Paolo II ci sono i mercatini di Natale, con show cooking, laboratori di ceramica, premiazione dei presepi, animazione per bambini e la casetta di Babbo Natale; in quei giorni è aperto anche il Museo della Civiltà Contadina. Gli orari che mancano arrivano qui appena sono decisi.",
-    "en": "From 16 December to 6 January Montallegro celebrates with the Pro Loco's Natale Montallegrese: films, book talks, music, shows and entertainment for children at the Aula Multimediale Ercole Longo. From 27 to 30 December the Christmas markets fill Piazza Giovanni Paolo II, with show cooking, ceramics workshops, a nativity scene award, children's entertainment and Santa's house; on those days the Museo della Civiltà Contadina is open too. Missing times will be added here as soon as they're set."
+    "it": "Dal 16 dicembre al 6 gennaio Montallegro festeggia con il Natale Montallegrese della Pro Loco: cinema, letture, musica, spettacoli e intrattenimento per i bambini all'Aula Multimediale Ercole Longo. Il 29 e 30 dicembre e il 2 e 3 gennaio in Piazza Giovanni Paolo II ci sono i mercatini di Natale, con show cooking, laboratori di ceramica, premiazione dei presepi, animazione per bambini e la casetta di Babbo Natale; in quei giorni è aperto anche il Museo della Civiltà Contadina. Gli orari che mancano arrivano qui appena sono decisi.",
+    "en": "From 16 December to 6 January Montallegro celebrates with the Pro Loco's Natale Montallegrese: films, book talks, music, shows and entertainment for children at the Aula Multimediale Ercole Longo. On 29 and 30 December and 2 and 3 January the Christmas markets fill Piazza Giovanni Paolo II, with show cooking, ceramics workshops, a nativity scene award, children's entertainment and Santa's house; on those days the Museo della Civiltà Contadina is open too. Missing times will be added here as soon as they're set."
    },
    "info": [
     {
@@ -10181,7 +10181,7 @@
     "it": "Gli orari che mancano arrivano appena sono decisi",
     "en": "Missing times will be added as soon as they're set"
    },
-   "locandina": "img/foto/natale-montallegrese-calendario.jpg"
+   "locandina": "img/foto/natale-montallegrese-calendario-2.jpg"
   },
   {
    "id": "circolo-meli-occhi-nuovi-2026",
@@ -10401,8 +10401,12 @@
    "id": "mercatini-natale-2026",
    "gruppo": "natale-2026",
    "foto": "img/foto/natale-mercatini.jpg",
-   "inizio": "2026-12-27",
-   "fine": "2026-12-30",
+   "inizio": "2026-12-29",
+   "fine": "2027-01-03",
+   "quando": {
+    "it": "29 e 30 dicembre, 2 e 3 gennaio",
+    "en": "29 and 30 December, 2 and 3 January"
+   },
    "titolo": {
     "it": "Mercatini di Natale",
     "en": "Christmas markets"
@@ -10418,17 +10422,21 @@
    "mappe": "Piazza Giovanni Paolo II, 92010 Montallegro (AG)",
    "contatto": "pro-loco",
    "testo": {
-    "it": "Dal 27 al 30 dicembre Piazza Giovanni Paolo II si riempie con i mercatini di Natale. Domenica 27 ci sono lo show cooking e il laboratorio di ceramica con la premiazione dei presepi; ci sono anche animazione per bambini e la casetta di Babbo Natale. Mercoledì 30, nell'ultima giornata, si gioca la tombola natalizia. Nei giorni dei mercatini è aperto anche il Museo della Civiltà Contadina. Gli orari saranno comunicati appena definiti.",
-    "en": "From 27 to 30 December the Christmas markets fill Piazza Giovanni Paolo II. On Sunday 27 there are show cooking and the ceramics workshop with the nativity scene award; there are also children's entertainment and Santa's house. On Wednesday 30, the last day, it's time for the Christmas tombola. During the market days the Museo della Civiltà Contadina is open too. Times will be announced as soon as they're set."
+    "it": "Il 29 e 30 dicembre e il 2 e 3 gennaio Piazza Giovanni Paolo II si riempie con i mercatini di Natale: show cooking, laboratori di ceramica, premiazione dei presepi, animazione per bambini e la casetta di Babbo Natale. Mercoledì 30 si gioca anche la tombola natalizia. Nei giorni dei mercatini è aperto il Museo della Civiltà Contadina. Gli orari saranno comunicati appena definiti.",
+    "en": "On 29 and 30 December and 2 and 3 January the Christmas markets fill Piazza Giovanni Paolo II, with show cooking, ceramics workshops, a nativity scene award, children's entertainment and Santa's house. On Wednesday 30 there's the Christmas tombola too. During the market days the Museo della Civiltà Contadina is open. Times will be announced as soon as they're set."
    },
    "breve": {
-    "it": "Quattro giorni in piazza con show cooking, ceramica, presepi, animazione per bambini e la casetta di Babbo Natale.",
+    "it": "Quattro giornate in piazza con show cooking, ceramica, presepi, animazione per bambini e la casetta di Babbo Natale.",
     "en": "Four days in the square with show cooking, ceramics, nativity scenes, children's entertainment and Santa's house."
    },
-   "locandina": "img/foto/mercatini-natale-locandina.jpg",
-   "notifica": false,
+   "locandina": "img/foto/mercatini-natale-locandina-2.jpg",
    "evidenza": true,
-   "organizza": "Pro Loco Montallegro APS"
+   "organizza": "Pro Loco Montallegro APS",
+   "richiamo": {
+    "id": "2026-12-19-nuove-date",
+    "it": "Nuove date: i mercatini sono il 29 e 30 dicembre e il 2 e 3 gennaio in Piazza Giovanni Paolo II, con show cooking, ceramica e la casetta di Babbo Natale",
+    "en": "New dates: the Christmas markets are on 29 and 30 December and 2 and 3 January in Piazza Giovanni Paolo II, with show cooking, ceramics and Santa's house"
+   }
   },
   {
    "id": "arti-circensi-natale-2026",
@@ -10452,12 +10460,12 @@
    "mappe": "Aula Multimediale Ercole Longo, Viale della Vittoria, 105, 92010 Montallegro (AG)",
    "contatto": "pro-loco",
    "testo": {
-    "it": "Nei giorni dei mercatini di Natale arriva uno spettacolo dal vivo di arti circensi, all'Aula Multimediale Ercole Longo. L'orario sarà comunicato appena definito.",
-    "en": "During the Christmas market days, a live circus arts show comes to the Aula Multimediale Ercole Longo. The time will be announced as soon as it's set."
+    "it": "Uno spettacolo dal vivo di arti circensi per grandi e piccoli, all'Aula Multimediale Ercole Longo. L'orario sarà comunicato appena definito.",
+    "en": "A live circus arts show for young and old, at the Aula Multimediale Ercole Longo. The time will be announced as soon as it's set."
    },
    "breve": {
-    "it": "Uno spettacolo dal vivo di arti circensi nei giorni dei mercatini di Natale.",
-    "en": "A live circus arts show during the Christmas market days."
+    "it": "Uno spettacolo dal vivo di arti circensi per grandi e piccoli.",
+    "en": "A live circus arts show for young and old."
    },
    "locandina": "img/foto/arti-circensi-locandina.jpg",
    "notifica": false
@@ -10505,8 +10513,8 @@
     "en": "Christmas tombola"
    },
    "occhiello": {
-    "it": "Ultimo giorno dei mercatini",
-    "en": "Last day of the markets"
+    "it": "Nei giorni dei mercatini",
+    "en": "During the Christmas markets"
    },
    "luogo": {
     "it": "Aula Multimediale Ercole Longo, Montallegro",
@@ -10516,14 +10524,14 @@
    "mappe": "Aula Multimediale Ercole Longo, Viale della Vittoria, 105, 92010 Montallegro (AG)",
    "contatto": "pro-loco",
    "testo": {
-    "it": "Nell'ultima giornata dei mercatini di Natale si gioca la tombola natalizia, all'Aula Multimediale Ercole Longo. L'orario sarà comunicato appena definito.",
-    "en": "On the last day of the Christmas markets it's time for tombola, the Italian Christmas bingo, at the Aula Multimediale Ercole Longo. The time will be announced as soon as it's set."
+    "it": "Mercoledì 30 dicembre, nei giorni dei mercatini di Natale, si gioca la tombola natalizia all'Aula Multimediale Ercole Longo. L'orario sarà comunicato appena definito.",
+    "en": "On Wednesday 30 December, during the Christmas markets, it's time for tombola, the Italian Christmas bingo, at the Aula Multimediale Ercole Longo. The time will be announced as soon as it's set."
    },
    "breve": {
-    "it": "La tombola di Natale nell'ultima giornata dei mercatini.",
-    "en": "Tombola, the Italian Christmas bingo, on the last day of the markets."
+    "it": "La tombola di Natale nei giorni dei mercatini.",
+    "en": "Tombola, the Italian Christmas bingo, during the market days."
    },
-   "locandina": "img/foto/tombola-natalizia-locandina.jpg",
+   "locandina": "img/foto/tombola-natalizia-locandina-2.jpg",
    "notifica": false
   },
   {
