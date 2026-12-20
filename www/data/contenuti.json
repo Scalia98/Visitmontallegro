@@ -1,5 +1,5 @@
 {
- "versione": "2026-12-19.01",
+ "versione": "2026-12-20.01",
  "_nota": "Contenuti di Visit Montallegro Bovo Marina. Ogni testo ha la versione it ed en. foto: percorso in www/img/foto/ oppure indirizzo https (Wikimedia Commons); fotoRiserva: indirizzo alternativo se il primo non si carica. lat/lng null = il luogo non compare sulla mappa; navigaA = punto dove portano le indicazioni stradali, se diverso dal segnaposto. Le categorie decidono in quale sezione compare una scheda. Le schede con \"fonte\": \"portale\" vengono dalla guida del portale (verificate a novembre 2026); quelle con \"fonte\": \"imposta\" vengono dall'elenco delle strutture registrate all'imposta di soggiorno di Montallegro (impostamontallegro.it); \"sotto\" è la sottocategoria usata per i filtri. Partner della Pro Loco: in una scheda \"partner\": true, oppure la data di scadenza \"AAAA-MM-GG\", la mette tra i partner (bollino, primi posti nella sua sezione, home «Consigliati dalla Pro Loco»). Il blocco \"proloco\" contiene quota socio e prezzo partner delle pagine Diventa socio e Diventa partner. Itinerari: \"tipo\" (piedi, bici, cavallo, mare, natura, cultura, sapori) decide il filtro e l'etichetta; \"dati\" (lunghezza, dislivello, difficoltà), \"traccia\" (link al percorso GPS) e \"consigli\" sono facoltativi; una tappa senza \"scheda\" è solo testo. Niente prezzi nell'app: al posto del prezzo una riga {\"tipo\": \"telefono\", \"it\": \"Per maggiori info\", \"tel\": \"numero\"}; il numero diventa un tasto per chiamare. Eventi: inizio/fine (AAAA-MM-GG); \"quando\" sostituisce le date calcolate quando non sono di seguito; \"gruppo\" lega un appuntamento al suo programma (l'evento con \"programma\": true elenca i suoi); \"evidenza\": true mette l'evento nella card «In evidenza» in home e in Eventi fino al giorno dell'evento, con \"occhiello\" e \"breve\"; \"contatto\" aggiunge WhatsApp e Chiama (\"messaggio\" è il testo già scritto); \"mappe\" aggiunge le indicazioni; \"scheda\" collega il luogo alla sua scheda; \"info\" sono righe come nelle schede; \"daConfermare\": true mette l'etichetta «Da confermare»; \"ora\" è l'orario scritto per lingua, accanto alla data. Una slide della home con \"fino\" sparisce dopo quella data. Eventi: \"programmaNota\" (it/en) è la riga che compare sotto il programma di un evento con \"programma\": true, per dire che arrivano altri appuntamenti.",
  "paese": {
   "lat": 37.39385,
@@ -10166,8 +10166,8 @@
     "en": "The full calendar is in the app: 14 events from 16 December to 6 January, with films, Christmas markets, a circus show, tombola and dance."
    },
    "testo": {
-    "it": "Dal 16 dicembre al 6 gennaio Montallegro festeggia con il Natale Montallegrese della Pro Loco: cinema, letture, musica, spettacoli e intrattenimento per i bambini all'Aula Multimediale Ercole Longo. Il 29 e 30 dicembre e il 2 e 3 gennaio in Piazza Giovanni Paolo II ci sono i mercatini di Natale, con show cooking, laboratori di ceramica, premiazione dei presepi, animazione per bambini e la casetta di Babbo Natale; in quei giorni è aperto anche il Museo della Civiltà Contadina. Gli orari che mancano arrivano qui appena sono decisi.",
-    "en": "From 16 December to 6 January Montallegro celebrates with the Pro Loco's Natale Montallegrese: films, book talks, music, shows and entertainment for children at the Aula Multimediale Ercole Longo. On 29 and 30 December and 2 and 3 January the Christmas markets fill Piazza Giovanni Paolo II, with show cooking, ceramics workshops, a nativity scene award, children's entertainment and Santa's house; on those days the Museo della Civiltà Contadina is open too. Missing times will be added here as soon as they're set."
+    "it": "Dal 16 dicembre al 6 gennaio Montallegro festeggia con il Natale Montallegrese della Pro Loco: cinema, letture, musica, magia, spettacoli e intrattenimento per i bambini all'Aula Multimediale Ercole Longo. Il 29 e 30 dicembre e il 2 e 3 gennaio in Piazza Giovanni Paolo II ci sono i mercatini di Natale, con show cooking, laboratori di ceramica, premiazione dei presepi, animazione per bambini e la casetta di Babbo Natale; in quei giorni è aperto anche il Museo della Civiltà Contadina. Gli orari che mancano arrivano qui appena sono decisi.",
+    "en": "From 16 December to 6 January Montallegro celebrates with the Pro Loco's Natale Montallegrese: films, book talks, music, magic, shows and entertainment for children at the Aula Multimediale Ercole Longo. On 29 and 30 December and 2 and 3 January the Christmas markets fill Piazza Giovanni Paolo II, with show cooking, ceramics workshops, a nativity scene award, children's entertainment and Santa's house; on those days the Museo della Civiltà Contadina is open too. Missing times will be added here as soon as they're set."
    },
    "info": [
     {
@@ -10181,7 +10181,7 @@
     "it": "Gli orari che mancano arrivano appena sono decisi",
     "en": "Missing times will be added as soon as they're set"
    },
-   "locandina": "img/foto/natale-montallegrese-calendario-2.jpg"
+   "locandina": "img/foto/natale-montallegrese-programma.jpg"
   },
   {
    "id": "circolo-meli-occhi-nuovi-2026",
@@ -10439,6 +10439,33 @@
    }
   },
   {
+   "id": "banda-musicale-natale-2026",
+   "gruppo": "natale-2026",
+   "foto": "img/foto/natale-banda-musicale.jpg",
+   "inizio": "2026-12-26",
+   "fine": "2026-12-26",
+   "titolo": {
+    "it": "Banda Musicale di Montallegro",
+    "en": "Montallegro Town Band"
+   },
+   "occhiello": {
+    "it": "Santo Stefano",
+    "en": "St Stephen's Day"
+   },
+   "luogo": "In piazza, Montallegro",
+   "contatto": "pro-loco",
+   "testo": {
+    "it": "Il giorno di Santo Stefano la Banda Musicale di Montallegro sfila in parata in piazza e porta la musica del paese nel Natale Montallegrese. L'orario sarà comunicato appena definito.",
+    "en": "On St Stephen's Day the Montallegro Town Band parades in the square, bringing the town's own music to Natale Montallegrese. The time will be announced as soon as it's set."
+   },
+   "breve": {
+    "it": "La parata della Banda Musicale di Montallegro nel giorno di Santo Stefano.",
+    "en": "The Montallegro Town Band's parade on St Stephen's Day."
+   },
+   "locandina": "img/foto/banda-musicale-locandina.jpg",
+   "notifica": false
+  },
+  {
    "id": "arti-circensi-natale-2026",
    "gruppo": "natale-2026",
    "foto": "img/foto/natale-arti-circensi.jpg",
@@ -10528,10 +10555,42 @@
     "en": "On Wednesday 30 December, during the Christmas markets, it's time for tombola, the Italian Christmas bingo, at the Aula Multimediale Ercole Longo. The time will be announced as soon as it's set."
    },
    "breve": {
-    "it": "La tombola di Natale nei giorni dei mercatini.",
-    "en": "Tombola, the Italian Christmas bingo, during the market days."
+    "it": "La tombola di Natale per tutta la famiglia, nei giorni dei mercatini.",
+    "en": "Tombola, the Italian Christmas bingo, for the whole family during the market days."
    },
    "locandina": "img/foto/tombola-natalizia-locandina-2.jpg",
+   "notifica": false
+  },
+  {
+   "id": "mago-max-natale-2027",
+   "gruppo": "natale-2026",
+   "foto": "img/foto/natale-mago-max.jpg",
+   "inizio": "2027-01-02",
+   "fine": "2027-01-02",
+   "titolo": {
+    "it": "Mago Max",
+    "en": "Mago Max"
+   },
+   "occhiello": {
+    "it": "Spettacolo di magia",
+    "en": "Magic show"
+   },
+   "luogo": {
+    "it": "Aula Multimediale Ercole Longo, Montallegro",
+    "en": "Aula Multimediale Ercole Longo, Montallegro"
+   },
+   "scheda": "aula-multimediale-ercole-longo",
+   "mappe": "Aula Multimediale Ercole Longo, Viale della Vittoria, 105, 92010 Montallegro (AG)",
+   "contatto": "pro-loco",
+   "testo": {
+    "it": "Nei giorni dei mercatini di Natale arriva Mago Max con il suo spettacolo di magia, all'Aula Multimediale Ercole Longo. L'orario sarà comunicato appena definito.",
+    "en": "During the Christmas market days Mago Max brings his magic show to the Aula Multimediale Ercole Longo. The time will be announced as soon as it's set."
+   },
+   "breve": {
+    "it": "Lo spettacolo di magia di Mago Max nei giorni dei mercatini.",
+    "en": "Mago Max's magic show during the market days."
+   },
+   "locandina": "img/foto/mago-max-locandina.jpg",
    "notifica": false
   },
   {
@@ -10620,14 +10679,14 @@
    "mappe": "Aula Multimediale Ercole Longo, Viale della Vittoria, 105, 92010 Montallegro (AG)",
    "contatto": "pro-loco",
    "testo": {
-    "it": "Cinema Allegro torna all'Aula Multimediale Ercole Longo con una nuova proiezione cinematografica, alla vigilia dell'Epifania. L'orario sarà comunicato appena definito.",
-    "en": "Cinema Allegro returns to the Aula Multimediale Ercole Longo with a new film screening, on the eve of Epiphany. The time will be announced as soon as it's set."
+    "it": "Cinema Allegro torna all'Aula Multimediale Ercole Longo alla vigilia dell'Epifania con «La famosa invasione degli orsi in Sicilia», il film d'animazione tratto dal libro di Dino Buzzati. L'orario sarà comunicato appena definito.",
+    "en": "Cinema Allegro returns to the Aula Multimediale Ercole Longo on the eve of Epiphany with «La famosa invasione degli orsi in Sicilia» (The Bears' Famous Invasion of Sicily), the animated film based on Dino Buzzati's book. The time will be announced as soon as it's set."
    },
    "breve": {
-    "it": "Un'altra serata di cinema con Cinema Allegro.",
-    "en": "Another film night with Cinema Allegro."
+    "it": "«La famosa invasione degli orsi in Sicilia» alla vigilia dell'Epifania.",
+    "en": "«La famosa invasione degli orsi in Sicilia» on the eve of Epiphany."
    },
-   "locandina": "img/foto/cinema-allegro-gennaio-locandina.jpg",
+   "locandina": "img/foto/cinema-allegro-gennaio-locandina-2.jpg",
    "notifica": false
   },
   {
