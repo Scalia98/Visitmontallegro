@@ -1,5 +1,5 @@
 {
- "versione": "2026-12-20.02",
+ "versione": "2026-12-20.03",
  "_nota": "Contenuti di Visit Montallegro Bovo Marina. Ogni testo ha la versione it ed en. foto: percorso in www/img/foto/ oppure indirizzo https (Wikimedia Commons); fotoRiserva: indirizzo alternativo se il primo non si carica. lat/lng null = il luogo non compare sulla mappa; navigaA = punto dove portano le indicazioni stradali, se diverso dal segnaposto. Le categorie decidono in quale sezione compare una scheda. Le schede con \"fonte\": \"portale\" vengono dalla guida del portale (verificate a novembre 2026); quelle con \"fonte\": \"imposta\" vengono dall'elenco delle strutture registrate all'imposta di soggiorno di Montallegro (impostamontallegro.it); \"sotto\" è la sottocategoria usata per i filtri. Partner della Pro Loco: in una scheda \"partner\": true, oppure la data di scadenza \"AAAA-MM-GG\", la mette tra i partner (bollino, primi posti nella sua sezione, home «Consigliati dalla Pro Loco»). Il blocco \"proloco\" contiene quota socio e prezzo partner delle pagine Diventa socio e Diventa partner. Itinerari: \"tipo\" (piedi, bici, cavallo, mare, natura, cultura, sapori) decide il filtro e l'etichetta; \"dati\" (lunghezza, dislivello, difficoltà), \"traccia\" (link al percorso GPS) e \"consigli\" sono facoltativi; una tappa senza \"scheda\" è solo testo. Niente prezzi nell'app: al posto del prezzo una riga {\"tipo\": \"telefono\", \"it\": \"Per maggiori info\", \"tel\": \"numero\"}; il numero diventa un tasto per chiamare. Eventi: inizio/fine (AAAA-MM-GG); \"quando\" sostituisce le date calcolate quando non sono di seguito; \"gruppo\" lega un appuntamento al suo programma (l'evento con \"programma\": true elenca i suoi); \"evidenza\": true mette l'evento nella card «In evidenza» in home e in Eventi fino al giorno dell'evento, con \"occhiello\" e \"breve\"; \"contatto\" aggiunge WhatsApp e Chiama (\"messaggio\" è il testo già scritto); \"mappe\" aggiunge le indicazioni; \"scheda\" collega il luogo alla sua scheda; \"info\" sono righe come nelle schede; \"daConfermare\": true mette l'etichetta «Da confermare»; \"ora\" è l'orario scritto per lingua, accanto alla data. Una slide della home con \"fino\" sparisce dopo quella data. Eventi: \"programmaNota\" (it/en) è la riga che compare sotto il programma di un evento con \"programma\": true, per dire che arrivano altri appuntamenti.",
  "paese": {
   "lat": 37.39385,
@@ -10300,12 +10300,12 @@
    "inizio": "2026-12-20",
    "fine": "2026-12-20",
    "ora": {
-    "it": "ore 20:00",
-    "en": "8:00 pm"
+    "it": "ore 20:30",
+    "en": "8:30 pm"
    },
    "titolo": {
-    "it": "Concerto di Natale con gli Zagara Swing",
-    "en": "Christmas concert with Zagara Swing"
+    "it": "Gran Concerto di Natale con gli Zagara Swing",
+    "en": "Grand Christmas Concert with Zagara Swing"
    },
    "luogo": {
     "it": "Aula Multimediale Ercole Longo, Montallegro",
@@ -10314,10 +10314,19 @@
    "organizza": "Pro Loco Montallegro APS",
    "contatto": "pro-loco",
    "testo": {
-    "it": "Il Natale a ritmo di swing: gli Zagara Swing portano in paese il loro concerto di Natale. Una serata per tutte le età, con la musica dal vivo a scaldare le feste.",
-    "en": "Christmas in swing time: Zagara Swing bring their Christmas concert to town. An evening for all ages, with live music to warm up the holidays."
+    "it": "Il Gran Concerto di Natale 2026 dell'Orchestra Spettacolo Zagara Swing, «Luce nella Notte»: un viaggio musicale tra tradizione, emozioni e grandi successi, con il brano inedito del M° Liborio Riggi «Luce nella Notte», dedicato al valore della famiglia. Con le voci di Antonella Scalici, Agata Aquilina e Luigi Pullara. Direzione artistica e musicale del M° Liborio Riggi.",
+    "en": "The 2026 Grand Christmas Concert of the Zagara Swing show orchestra, «Luce nella Notte»: a musical journey through tradition, emotion and great hits, with Maestro Liborio Riggi's new song «Luce nella Notte», dedicated to the value of family. With the voices of Antonella Scalici, Agata Aquilina and Luigi Pullara. Artistic and musical direction by Maestro Liborio Riggi."
    },
-   "mappe": "Aula Multimediale Ercole Longo, Viale della Vittoria, 105, 92010 Montallegro (AG)"
+   "mappe": "Aula Multimediale Ercole Longo, Viale della Vittoria, 105, 92010 Montallegro (AG)",
+   "occhiello": {
+    "it": "«Luce nella Notte»",
+    "en": "«Luce nella Notte»"
+   },
+   "breve": {
+    "it": "Il Gran Concerto di Natale dell'Orchestra Spettacolo Zagara Swing, «Luce nella Notte».",
+    "en": "The Zagara Swing show orchestra's Grand Christmas Concert, «Luce nella Notte»."
+   },
+   "locandina": "img/foto/zagara-swing-locandina.jpg"
   },
   {
    "id": "danza-sport-natale-2026",
